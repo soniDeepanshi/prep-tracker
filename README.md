@@ -30,4 +30,10 @@ Paper I: 100 objective questions, 100 marks, 60 minutes, 25 questions each in Ge
 
 Paper II: 100 objective questions, 300 marks, 120 minutes, 3 marks per question, with a 1 mark penalty per wrong answer. It tests knowledge for the selected functional group. Mains performance determines selection; there is no interview. ASRB decides the Paper I shortlisting ratio. A candidate may apply for one or both posts if eligible, but may select only one functional group/sub-group.
 
-RBI Assistant and RBI Grade A remain placeholders until the applicable official notifications are selected.
+## RBI Assistant tracker
+
+The RBI Assistant tab contains a topic-by-topic practice checklist for English Language, Numerical Ability, Reasoning Ability, General Awareness and Computer Knowledge. Topic rows are practical study areas for organizing preparation, not an official topic-wise RBI syllabus. The RBI Panel Year 2025 notice specifies test names, question counts, marks and timings, but does not publish a detailed chapter list.
+
+Pattern verified against the [official RBI Assistant Panel Year 2025 notice](https://www.rbi.org.in/Scripts/BS_ViewContent.aspx?Id=4912): Prelims has 100 questions/100 marks in 60 minutes; Mains has 200 questions/200 marks in 135 minutes. Both tests use separately timed sections and deduct one-fourth of the question's marks for a wrong answer. Selection also includes a mandatory Language Proficiency Test in the relevant local language. Recheck the next notice for any changes.
+
+RBI Grade A remains a placeholder until its applicable official notification is selected.
