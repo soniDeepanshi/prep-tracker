@@ -1,10 +1,10 @@
 (() => {
-  const KEY = 'personalStudyProgressV3';
+  const KEY = 'prepTrackerICARChecklistV2';
   const STATUSES = ['Not started', 'Learning', 'Practising', 'Revision required', 'Completed'];
-  const DATA = window.STUDY_TRACKS;
+  const DATA = window.ICAR_SYLLABUS;
   const $ = (s, root=document) => root.querySelector(s);
   const $$ = (s, root=document) => [...root.querySelectorAll(s)];
-  let activeTrack = 'focus1';
+  let activeExam = 'icar';
   let activePaper = 'all';
   let activeStatus = 'all';
   let query = '';
@@ -32,19 +32,19 @@
     const done = completed();
     $('#page-content').innerHTML = `
       <section class="dashboard">
-        <article class="progress-overview"><div class="progress-top"><div><div class="mini-label">FOCUS 01 PROGRESS</div><h2>${done===topics.length?'Every topic checked off':`${done} <span>/ ${topics.length}</span>`}</h2><p>topics completed</p></div><div class="progress-number">${Math.round(done/topics.length*100)}<small>%</small></div></div><div class="progress-track"><i style="width:${Math.round(done/topics.length*100)}%"></i></div><div class="progress-foot"><span>Keep your next step small and specific.</span><span>${activeCount()} in progress</span></div></article>
+        <article class="progress-overview"><div class="progress-top"><div><div class="mini-label">ICAR SYLLABUS</div><h2>${done===topics.length?'Every topic checked off':`${done} <span>/ ${topics.length}</span>`}</h2><p>topics completed</p></div><div class="progress-number">${Math.round(done/topics.length*100)}<small>%</small></div></div><div class="progress-track"><i style="width:${Math.round(done/topics.length*100)}%"></i></div><div class="progress-foot"><span>Keep your next step small and specific.</span><span>${activeCount()} in progress</span></div></article>
         <article class="metric"><span>NOT STARTED</span><b>${countStatus('Not started')}</b><small>topics to begin</small></article>
         <article class="metric"><span>REVISION QUEUE</span><b>${countStatus('Revision required')}</b><small>topics to revisit</small></article>
       </section>
       <section class="exam-facts">
-        <div class="facts-heading"><div><div class="mini-label">YOUR LEARNING OVERVIEW</div><h2>Focus 01</h2></div><button class="quiet-button" id="reset-progress" type="button">Reset progress</button></div>
-        <div class="facts-grid"><div class="fact"><span>CORE AREAS</span><b>4 groups</b><small>Knowledge, language, numbers, applied topics</small></div><div class="fact"><span>SPECIALIST AREAS</span><b>10 sections</b><small>Technical topics, grouped for review</small></div><div class="fact"><span>STATUS OPTIONS</span><b>5 stages</b><small>From Not started to Completed</small></div><div class="fact"><span>SAVE LOCATION</span><b>This browser</b><small>Progress stays on this device</small></div></div>
+        <div class="facts-heading"><div><div class="mini-label">EXAM QUICK VIEW</div><h2>ICAR T-3 / T-4</h2></div><button class="quiet-button" id="reset-progress" type="button">Reset tracker</button></div>
+        <div class="facts-grid"><div class="fact"><span>PAPER I · PRELIM</span><b>100 marks</b><small>100 questions · 60 minutes</small></div><div class="fact"><span>PAPER II · MAINS</span><b>300 marks</b><small>100 questions · 120 minutes</small></div><div class="fact"><span>WRONG ANSWER</span><b>−0.25 / −1</b><small>Prelim / Mains respectively</small></div><div class="fact"><span>MAINS GROUP</span><b>J · Information Technology</b><small>10 syllabus sections</small></div></div>
       </section>
-      <section class="tracker-section"><div class="tracker-heading"><div><div class="mini-label">YOUR CHECKLIST</div><h2>Pick a topic. Set its status.</h2><p>Short, actionable steps to make your next study session clear.</p></div><div class="status-legend"><span><i class="dot learning"></i>In progress</span><span><i class="dot completed"></i>Done</span></div></div>
+      <section class="tracker-section"><div class="tracker-heading"><div><div class="mini-label">YOUR CHECKLIST</div><h2>Pick a topic. Set its status.</h2><p>Short, actionable items split from the official syllabus. No long notification paragraphs.</p></div><div class="status-legend"><span><i class="dot learning"></i>In progress</span><span><i class="dot completed"></i>Done</span></div></div>
       <div class="controls"><label class="search-box"><span>⌕</span><input id="topic-search" type="search" placeholder="Find a topic…" value="${safe(query)}" aria-label="Search syllabus topics"><kbd>⌘ K</kbd></label><label class="filter-control"><span>Status</span><select id="status-filter"><option value="all">All statuses</option>${STATUSES.map(s=>`<option value="${s}" ${activeStatus===s?'selected':''}>${s}</option>`).join('')}</select></label></div>
-      <div class="paper-switch"><button class="paper-chip ${activePaper==='all'?'on':''}" data-paper="all">All topics <small>${topics.length}</small></button><button class="paper-chip ${activePaper==='core'?'on':''}" data-paper="core">Core study <small>${DATA.prelim.length} groups</small></button><button class="paper-chip ${activePaper==='specialist'?'on':''}" data-paper="specialist">Specialist study <small>${DATA.mains.length} areas</small></button></div>
+      <div class="paper-switch"><button class="paper-chip ${activePaper==='all'?'on':''}" data-paper="all">All papers <small>${topics.length}</small></button><button class="paper-chip ${activePaper==='prelim'?'on':''}" data-paper="prelim">Paper I · Preliminary <small>${DATA.prelim.length} subjects</small></button><button class="paper-chip ${activePaper==='mains'?'on':''}" data-paper="mains">Paper II · IT Mains <small>Group J</small></button></div>
       <div class="result-line"><span id="result-count"></span><button id="toggle-sections" class="text-button" type="button">Expand all</button></div><div id="checklist"></div></section>
-      <details class="rules-drawer"><summary>Progress &amp; privacy</summary><div class="rules-content"><p>Each small topic has five statuses: Not started, Learning, Practising, Revision required and Completed. Search by topic or filter by status to choose a useful next step.</p><p>Progress is saved only in this browser on this device. There is no account or shared progress page.</p></div></details>`;
+      <details class="rules-drawer"><summary>Exam rules &amp; source notes</summary><div class="rules-content"><p><b>Paper I:</b> 25 questions each in General Knowledge, General English, Quantitative Aptitude and General Agriculture. Objective multiple-choice; 60 minutes; qualifying. Questions are in English and Hindi except General English. Penalty: 0.25 mark per wrong answer.</p><p><b>Paper II:</b> 100 objective questions, 300 marks, 2 hours, 3 marks each; 1 mark penalty per wrong answer. Domain-specific to the chosen functional group. Selection is based on Mains performance; there is no interview. ASRB sets the Paper I shortlisting ratio. Candidates may apply for one or both posts if eligible, but may select only one functional group/sub-group.</p><p class="source-note">Source: user-supplied ICAR/ASRB notification, Annexure I pages 2–3, Annexure II pages 4–5 and Group J pages 33–35. The printed Mains penalty parenthetical is “0.33‰”; the operative penalty is stated as 1 mark.</p></div></details>`;
     bindControls();
     renderChecklist();
   }
@@ -53,7 +53,7 @@
     const host=$('#checklist');
     const currentlyOpen = new Set($$('#checklist .syllabus-section[open]').map(el=>el.dataset.section));
     if(currentlyOpen.size) openSections = currentlyOpen;
-    const currentSections=sections.filter(s=>activePaper==='all'||(activePaper==='core'&&DATA.prelim.includes(s))||(activePaper==='specialist'&&DATA.mains.includes(s)));
+    const currentSections=sections.filter(s=>activePaper==='all'||(activePaper==='prelim'&&DATA.prelim.includes(s))||(activePaper==='mains'&&DATA.mains.includes(s)));
     let visibleCount=0;
     host.innerHTML=currentSections.map((section,si)=>{
       const groupHtml=section.groups.map(([group, items],gi)=>{
@@ -66,7 +66,7 @@
       }).join('');
       if(!groupHtml)return '';
       const list=itemsFor(section), done=list.filter(x=>statusOf(x.id)==='Completed').length;
-      const stage=DATA.prelim.includes(section)?'CORE STUDY':'SPECIALIST STUDY';
+      const stage=DATA.prelim.includes(section)?'PAPER I · PRELIMINARY':'PAPER II · MAINS';
       const p=pct(section);
       return `<details class="syllabus-section" data-section="${safe(section.id)}" ${openSections.has(section.id)||query||activeStatus!=='all'?'open':''}><summary class="section-summary"><span class="section-no">${String(DATA.prelim.includes(section)?DATA.prelim.indexOf(section)+1:DATA.mains.indexOf(section)+1).padStart(2,'0')}</span><span class="section-title-wrap"><small>${stage}</small><b>${safe(section.title)}</b>${section.note?`<em>${safe(section.note)}</em>`:''}</span><span class="section-progress"><span>${done}/${list.length}</span><i><u style="width:${p}%"></u></i></span><span class="chevron">⌄</span></summary><div class="section-body">${groupHtml}</div></details>`;
     }).join('');
@@ -88,22 +88,22 @@
     $('#status-filter').addEventListener('change',e=>{activeStatus=e.target.value;renderChecklist();});
     $$('.paper-chip').forEach(b=>b.addEventListener('click',()=>{activePaper=b.dataset.paper;renderHeader();}));
     $('#toggle-sections').addEventListener('click',()=>{const nodes=$$('#checklist .syllabus-section');const open=nodes.some(x=>!x.open);nodes.forEach(x=>x.open=open);openSections=new Set(open?nodes.map(x=>x.dataset.section):[]);$('#toggle-sections').textContent=open?'Collapse all':'Expand all';});
-    $('#reset-progress').addEventListener('click',()=>{if(!confirm('Reset every Focus 01 progress on this device?'))return;progress={};localStorage.removeItem(KEY);renderHeader();});
+    $('#reset-progress').addEventListener('click',()=>{if(!confirm('Reset every ICAR topic status on this device?'))return;progress={};localStorage.removeItem(KEY);renderHeader();});
     $('#topic-search').addEventListener('keydown',e=>{if(e.key==='Escape'){query='';e.target.value='';renderChecklist();}});
   }
 
   function renderPlaceholder(kind){
-    const title=kind==='focus2'?'Focus 02':'Focus 03';
-    $('#page-content').innerHTML=`<section class="placeholder"><span class="placeholder-icon">${kind==='focus2'?'◷':'◈'}</span><div class="mini-label">TRACKER RESERVED</div><h2>${title}</h2><p>This space is ready for another set of learning topics whenever you want to add them.</p><div class="placeholder-cards"><article><span>STUDY AREAS</span><b>Ready to organize</b><small>Add subjects and smaller steps</small></article><article><span>PROGRESS</span><b>Not started</b><small>Your updates stay in this browser</small></article></div></section>`;
+    const title=kind==='assistant'?'RBI Assistant':'RBI Grade A';
+    $('#page-content').innerHTML=`<section class="placeholder"><span class="placeholder-icon">${kind==='assistant'?'◷':'◈'}</span><div class="mini-label">TRACKER RESERVED</div><h2>${title}</h2><p>This tab is ready for a topic-wise tracker when the applicable official notification is selected. Exam pattern and syllabus have been left blank rather than assumed.</p><div class="placeholder-cards"><article><span>EXAM PATTERN</span><b>To be added</b><small>Based on the chosen notification</small></article><article><span>TOPIC CHECKLIST</span><b>To be added</b><small>Actionable topics with status tracking</small></article></div></section>`;
   }
-  function setTrack(track){
-    activeTrack=track;
-    const labels={focus1:'Focus 01',focus2:'Focus 02',focus3:'Focus 03'};
-    $('#breadcrumb-title').textContent=labels[track];
-    $$('.nav-item,.exam-tab').forEach(b=>{const yes=b.dataset.track===track;b.classList.toggle('active',b.classList.contains('nav-item')&&yes);b.classList.toggle('selected',b.classList.contains('exam-tab')&&yes);if(b.classList.contains('exam-tab'))b.setAttribute('aria-selected',String(yes));});
-    if(track==='focus1')renderHeader();else renderPlaceholder(track);
+  function setExam(exam){
+    activeExam=exam;
+    const labels={icar:'ICAR T-3 / T-4',assistant:'RBI Assistant',gradea:'RBI Grade A'};
+    $('#breadcrumb-title').textContent=labels[exam];
+    $$('.nav-item,.exam-tab').forEach(b=>{const yes=b.dataset.exam===exam;b.classList.toggle('active',b.classList.contains('nav-item')&&yes);b.classList.toggle('selected',b.classList.contains('exam-tab')&&yes);if(b.classList.contains('exam-tab'))b.setAttribute('aria-selected',String(yes));});
+    if(exam==='icar')renderHeader();else renderPlaceholder(exam);
   }
-  $$('.nav-item,.exam-tab').forEach(b=>b.addEventListener('click',()=>setTrack(b.dataset.track)));
-  document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'&&activeTrack==='focus1'){e.preventDefault();$('#topic-search')?.focus();}});
-  setTrack(activeTrack);
+  $$('.nav-item,.exam-tab').forEach(b=>b.addEventListener('click',()=>setExam(b.dataset.exam)));
+  document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'&&activeExam==='icar'){e.preventDefault();$('#topic-search')?.focus();}});
+  setExam(activeExam);
 })();
