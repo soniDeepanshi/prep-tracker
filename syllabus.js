@@ -103,3 +103,67 @@ window.ICAR_SYLLABUS = {
     ]}
   ]
 };
+
+/* RBI Assistant: the official Panel Year 2025 notice specifies test names,
+   question counts, marks and durations, but does not publish a topic-wise
+   syllabus. These sections are a clearly labelled practical study checklist. */
+window.RBI_ASSISTANT = {
+  prelim: [
+    { id:'rbi-p1-english', title:'English Language', groups:[
+      ['Reading comprehension',['Identify the main idea','Find stated details','Answer inference questions','Understand vocabulary in context','Identify the author’s tone and purpose']],
+      ['Grammar & sentence correction',['Subject–verb agreement','Verb forms and tense consistency','Articles and determiners','Prepositions and conjunctions','Pronouns and modifiers','Find and correct sentence errors','Sentence improvement']],
+      ['Cloze & fillers',['Complete a passage using context','Single and double fillers','Choose words by meaning and grammar']],
+      ['Sentence arrangement',['Arrange jumbled sentences','Complete a sentence logically','Choose connectors and transition words']],
+      ['Vocabulary & usage',['Synonyms and antonyms','Word usage in context','Phrasal verbs and idioms','Phrase replacement','Spelling and commonly confused words']]
+    ]},
+    { id:'rbi-p1-numerical', title:'Numerical Ability', groups:[
+      ['Number operations',['Simplification and approximation','Number series','Basic fractions, decimals and percentages','HCF and LCM']],
+      ['Core arithmetic',['Ratio and proportion','Averages','Profit, loss and discount','Simple and compound interest','Partnership','Mixtures and alligation','Problems on ages']],
+      ['Work & movement',['Time and work','Pipes and cisterns','Speed, time and distance','Trains','Boats and streams']],
+      ['Data interpretation',['Tables','Bar graphs','Line graphs','Pie charts','Mixed and caselet data interpretation']],
+      ['Equations & counting',['Quadratic equations','Data sufficiency','Basic mensuration','Permutation and combination basics','Probability basics']]
+    ]},
+    { id:'rbi-p1-reasoning', title:'Reasoning Ability', groups:[
+      ['Puzzles & arrangements',['Linear seating arrangements','Circular seating arrangements','Square and rectangular arrangements','Floor and building puzzles','Box and stack puzzles','Scheduling by day, month or time','Comparison and ordering puzzles']],
+      ['Logical relations',['Syllogisms','Inequalities','Blood relations','Direction and distance','Order and ranking']],
+      ['Words, letters & numbers',['Coding and decoding','Alphanumeric series','Alphabet and word tests','Number and letter series','Analogy and classification']],
+      ['Logical problem solving',['Input–output patterns','Statement and conclusion','Statement and assumption','Data sufficiency','Miscellaneous logical reasoning']]
+    ]}
+  ],
+  mains: [
+    { id:'rbi-p2-reasoning', title:'Test of Reasoning', groups:[
+      ['Puzzles & arrangements',['Linear and parallel seating','Circular and polygonal seating','Floor, flat and building puzzles','Box and order puzzles','Scheduling and comparison puzzles']],
+      ['Logical relations',['Syllogisms','Inequalities','Blood relations','Direction and distance','Order and ranking']],
+      ['Words, letters & numbers',['Coding and decoding','Alphanumeric series','Input–output','Alphabet and word tests','Analogy and classification']],
+      ['Critical reasoning',['Statement and conclusion','Statement and assumption','Cause and effect','Course of action','Data sufficiency']]
+    ]},
+    { id:'rbi-p2-english', title:'Test of English Language', groups:[
+      ['Reading comprehension',['Central idea and supporting details','Inference and implied meaning','Vocabulary in context','Tone, purpose and structure']],
+      ['Grammar & editing',['Error spotting','Sentence correction and improvement','Subject–verb agreement','Tense, articles and prepositions','Pronouns, modifiers and conjunctions']],
+      ['Cloze & completion',['Cloze passages','Single and double fillers','Sentence completion']],
+      ['Arrangement & usage',['Para jumbles','Sentence rearrangement','Phrase replacement','Word usage and swaps','Idioms, phrasal verbs and vocabulary']]
+    ]},
+    { id:'rbi-p2-numerical', title:'Test of Numerical Ability', groups:[
+      ['Data interpretation',['Table, bar, line and pie-chart sets','Mixed and caselet sets','Missing and comparison data']],
+      ['Arithmetic',['Percentage, ratio and proportion','Averages and weighted averages','Profit, loss and discount','Simple and compound interest','Time and work; pipes and cisterns','Speed, distance, trains, boats and streams','Partnership, mixtures and ages','Mensuration']],
+      ['Number & equations',['Simplification and approximation','Number series','Quadratic equations','Data sufficiency','Permutation, combination and probability basics']]
+    ]},
+    { id:'rbi-p2-awareness', title:'Test of General Awareness', groups:[
+      ['Banking & financial awareness',['RBI structure, functions and key roles','Monetary policy and policy rates','Banking terms and types of banks','Financial institutions and regulators','Digital payments: UPI, NEFT, RTGS and IMPS','Financial inclusion and banking services']],
+      ['Economy & public programmes',['Indian economy: key concepts and indicators','Budget and major economic developments','Government programmes and schemes','Reports, indices and surveys']],
+      ['Current events',['National events and appointments','International events and organisations','Business, economy and finance updates','Science, technology and environment updates','Sports, awards, books and obituaries']],
+      ['Static general knowledge',['Important days and themes','Headquarters and currencies','National parks, dams and major projects','Places and institutions in the news']]
+    ]},
+    { id:'rbi-p2-computer', title:'Test of Computer Knowledge', groups:[
+      ['Computer fundamentals',['Computer generations and basic terminology','Hardware: CPU, input and output devices','Memory and storage','Number systems and data units']],
+      ['Software & office tools',['System and application software','Operating-system basics','Word-processing fundamentals','Spreadsheet fundamentals','Presentation-software fundamentals','Common keyboard shortcuts and file types']],
+      ['Internet & networks',['Internet, intranet and web basics','Browsers, search and email','Network types and basic devices','Common protocols and connectivity']],
+      ['Data & security',['Database and DBMS basics','Cybersecurity threats and safe practices','Passwords, authentication and encryption basics','Malware, phishing and online fraud awareness']],
+      ['Digital awareness',['Common computer abbreviations','Basic programming and logic concepts','Digital payments and e-governance basics']]
+    ]}
+  ],
+  pattern: {
+    prelim:[['English Language',30,30,20],['Numerical Ability',35,35,20],['Reasoning Ability',35,35,20]],
+    mains:[['Test of Reasoning',40,40,30],['Test of English Language',40,40,30],['Test of Numerical Ability',40,40,30],['Test of General Awareness',40,40,25],['Test of Computer Knowledge',40,40,20]]
+  }
+};
