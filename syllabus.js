@@ -133,37 +133,19 @@ window.RBI_ASSISTANT = {
   ],
   mains: [
     { id:'rbi-p2-reasoning', title:'Test of Reasoning', groups:[
-      ['Puzzles & arrangements',['Linear and parallel seating','Circular and polygonal seating','Floor, flat and building puzzles','Box and order puzzles','Scheduling and comparison puzzles']],
-      ['Logical relations',['Syllogisms','Inequalities','Blood relations','Direction and distance','Order and ranking']],
-      ['Words, letters & numbers',['Coding and decoding','Alphanumeric series','Input–output','Alphabet and word tests','Analogy and classification','Odd one out']],
-      ['Critical reasoning',['Statement-based questions','Statement and conclusion','Statement and assumption','Cause and effect','Course of action','Data sufficiency']]
+      ['Reasoning Ability', ['Puzzles', 'Seating arrangement', 'Syllogism', 'Blood relations', 'Coding–decoding', 'Inequalities', 'Direction sense', 'Order and ranking', 'Statement–assumptions', 'Statement–conclusions', 'Analogy', 'Number series']]
     ]},
     { id:'rbi-p2-english', title:'Test of English Language', groups:[
-      ['Reading comprehension',['Central idea and supporting details','Inference and implied meaning','Vocabulary in context','Tone, purpose and structure']],
-      ['Grammar & editing',['Error spotting','Sentence correction and improvement','Subject–verb agreement','Tense, articles and prepositions','Pronouns, modifiers and conjunctions']],
-      ['Cloze & completion',['Cloze passages','Single and double fillers','Sentence completion']],
-      ['Arrangement & usage',['Para jumbles','Sentence rearrangement','Phrase replacement','Word usage and swaps','One-word substitution','Active and passive voice','Idioms, phrasal verbs and vocabulary']]
+      ['English Language', ['Reading comprehension', 'Cloze test', 'Error detection', 'Sentence improvement', 'Sentence rearrangement', 'Para jumbles', 'Fillers', 'One-word substitution', 'Synonyms and antonyms', 'Vocabulary', 'Active and passive voice']]
     ]},
     { id:'rbi-p2-numerical', title:'Test of Numerical Ability (Quantitative Aptitude)', groups:[
-      ['Data interpretation',['Table, bar, line and pie-chart sets','Mixed and caselet sets','Missing and comparison data']],
-      ['Arithmetic',['Percentage, ratio and proportion','Averages and weighted averages','Profit, loss and discount','Simple and compound interest','Time and work; pipes and cisterns','Speed, distance, trains, boats and streams','Partnership, mixtures and ages','Mensuration']],
-      ['Algebra, geometry & trigonometry',['Algebraic expressions and equations','Angles, triangles and circles','Basic geometry and mensuration','Trigonometric ratios and identities','Heights and distances']],
-      ['Number series & counting',['Number series','Data sufficiency','Permutation and combination','Probability']]
+      ['Quantitative Aptitude', ['Simplification', 'Number series', 'Data interpretation', 'Percentage', 'Ratio and proportion', 'Profit and loss', 'Time and work', 'Time, speed and distance', 'Simple and compound interest', 'Algebra', 'Geometry and mensuration', 'Permutation and combination', 'Probability']]
     ]},
     { id:'rbi-p2-awareness', title:'Test of General Awareness', groups:[
-      ['Banking & financial awareness',['RBI structure, functions and key roles','Monetary policy and policy rates','Banking terms and types of banks','Financial institutions and regulators','Digital payments: UPI, NEFT, RTGS and IMPS','Financial inclusion and banking services']],
-      ['Economy & public programmes',['Indian economy: key concepts and indicators','Budget and major economic developments','Government programmes and schemes','Reports, indices and surveys']],
-      ['Current events',['National events and appointments','International events and organisations','Business, economy and finance updates','Science, technology and environment updates','Sports, awards, books and obituaries']],
-      ['Static general knowledge',['Important days and themes','Headquarters and currencies','National parks, dams and major projects','Places and institutions in the news']],
-      ['Banking rules & laws',['Important banking acts and laws','Purpose and key provisions of banking regulations']]
+      ['General Awareness', ['Current affairs: national and international', 'Banking awareness', 'RBI policies and schemes', 'Financial awareness', 'Static general knowledge', 'Government schemes', 'Important days', 'Indian economy', 'Books and authors', 'Awards and honours']]
     ]},
     { id:'rbi-p2-computer', title:'Test of Computer Knowledge', groups:[
-      ['Computer fundamentals',['History and generations of computers','Computer fundamentals and terminology','Hardware and software basics','CPU, memory and storage','Input devices and output devices','Number systems and data units']],
-      ['Software & office tools',['System and application software','Operating-system basics','Word-processing fundamentals','Spreadsheet fundamentals','Presentation-software fundamentals','Common keyboard shortcuts and file types']],
-      ['Internet & networks',['Internet, intranet and web basics','Browsers, search and email','Network types and basic devices','Common protocols and connectivity']],
-      ['Computer languages',['Types and generations of computer languages','Language translators: assembler, compiler and interpreter']],
-      ['Data & security',['Database and DBMS basics','Cybersecurity threats and safe practices','Viruses and other malware','Hacking and unauthorized access','Passwords, authentication and encryption basics','Phishing and online fraud awareness']],
-      ['Computer awareness',['Common computer abbreviations and terminology']]
+      ['Computer Knowledge', ['Computer fundamentals', 'Hardware and software', 'Operating systems', 'MS Office: Word, Excel and PowerPoint', 'Internet and web browsing', 'Computer networks', 'Cyber security', 'Viruses and malware', 'Shortcuts', 'Important computer terms']]
     ]}
   ],
   pattern: {
