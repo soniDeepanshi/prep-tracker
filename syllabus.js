@@ -5,7 +5,7 @@ window.ICAR_SYLLABUS = {
     {
       id: 'p1-gk', title: 'General Knowledge', mark: '25 questions · 25 marks', groups: [
         ['General awareness', ['Environment around us and its application to society']],
-        ['Current affairs & everyday science', ['Current events', 'Everyday observations and experience in their scientific aspect']],
+        ['Current affairs & everyday science', ['Current events', 'Everyday observations and experience in their scientific aspect at graduate level']],
         ['India & neighbouring countries', ['History', 'Culture', 'Geography', 'Economic science', 'General policy', 'Scientific research']]
       ]
     },
