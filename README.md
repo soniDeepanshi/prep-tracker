@@ -32,7 +32,7 @@ Paper II: 100 objective questions, 300 marks, 120 minutes, 3 marks per question,
 
 ## RBI Assistant tracker
 
-The RBI Assistant tab contains a topic-by-topic practice checklist for English Language, Numerical Ability, Reasoning Ability, General Awareness and Computer Knowledge. Topic rows are practical study areas for organizing preparation, not an official topic-wise RBI syllabus. The RBI Panel Year 2025 notice specifies test names, question counts, marks and timings, but does not publish a detailed chapter list.
+The RBI Assistant tab contains a topic-by-topic checklist for English Language, Numerical Ability/Quantitative Aptitude, Reasoning Ability, General Awareness and Computer Knowledge. The practice topics follow [Mahendra's RBI Assistant 2026–27 guide](https://www.mahendras.org/blogs/rbi-assistant-exam-pattern-and-syllabus-2026-27) and are split into shorter trackable steps. These are preparation topics, not an official RBI chapter-wise syllabus: the RBI notice specifies the tests and exam pattern, but does not publish a detailed chapter list.
 
 Pattern verified against the [official RBI Assistant Panel Year 2025 notice](https://www.rbi.org.in/Scripts/BS_ViewContent.aspx?Id=4912): Prelims has 100 questions/100 marks in 60 minutes; Mains has 200 questions/200 marks in 135 minutes. Both tests use separately timed sections and deduct one-fourth of the question's marks for a wrong answer. Selection also includes a mandatory Language Proficiency Test in the relevant local language. Recheck the next notice for any changes.
 
