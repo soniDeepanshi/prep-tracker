@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f6f1">
+  <meta name="description" content="A topic-by-topic study tracker for ICAR T-3/T-4 and RBI examinations.">
+  <title>Prep Tracker · A clear next step</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#top"><span class="brand-mark">p<span>·</span></span><span>prep<span class="brand-light">tracker</span></span></a>
+      <div class="side-label">YOUR EXAMS</div>
+      <nav class="exam-nav" aria-label="Exam tracker">
+        <button class="nav-item active" data-exam="icar"><span class="nav-icon">✳</span>ICAR T-3 / T-4<span class="nav-dot"></span></button>
+        <button class="nav-item" data-exam="assistant"><span class="nav-icon">◷</span>RBI Assistant</button>
+        <button class="nav-item" data-exam="gradea"><span class="nav-icon">◈</span>RBI Grade A</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="local-note"><span>◉</span><div><b>Saved on this device</b><small>No account needed</small></div></div><div class="side-foot">SMALL STEPS ADD UP <span>·</span></div></div>
+    </aside>
+    <main class="main" id="top">
+      <header class="topbar"><div class="breadcrumb">My preparation <span>/</span> <b id="breadcrumb-title">ICAR T-3 / T-4</b></div><div class="save-state"><i></i><span id="save-label">Saved on this device</span></div></header>
+      <section class="hero"><div><div class="eyebrow"><i></i>YOUR PREPARATION, MADE CLEAR</div><h1>Know what’s next.<br><em>Keep moving.</em></h1><p>Small topics, clear status, steady progress.</p></div><div class="hero-mark" aria-hidden="true"><span>✳</span><small>ONE TOPIC<br>AT A TIME</small></div></section>
+      <div class="exam-tabs" role="tablist" aria-label="Choose exam">
+        <button class="exam-tab selected" role="tab" aria-selected="true" data-exam="icar"><i class="tab-dot green"></i>ICAR T-3 / T-4</button>
+        <button class="exam-tab" role="tab" aria-selected="false" data-exam="assistant"><i class="tab-dot blue"></i>RBI Assistant</button>
+        <button class="exam-tab" role="tab" aria-selected="false" data-exam="gradea"><i class="tab-dot amber"></i>RBI Grade A</button>
+      </div>
+      <section id="page-content" aria-live="polite"></section>
+      <footer><span>One topic at a time.</span><span>Your ICAR progress stays in this browser.</span></footer>
+    </main>
+  </div>
+  <script src="syllabus.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
