@@ -2,14 +2,17 @@
   const KEY = 'prepTrackerICARChecklistV2';
   const STATUSES = ['Not started', 'Learning', 'Practising', 'Revision required', 'Completed'];
   const DATA = window.ICAR_SYLLABUS;
+  const RBI = window.RBI_ASSISTANT;
   const $ = (s, root=document) => root.querySelector(s);
   const $$ = (s, root=document) => [...root.querySelectorAll(s)];
   let activeExam = 'icar';
   let activePaper = 'all';
+  let activeRbiStage = 'all';
   let activeStatus = 'all';
   let query = '';
   let progress = readProgress();
   let openSections = new Set([DATA.prelim[0].id]);
+  let rbiOpenSections = new Set([RBI.prelim[0].id]);
 
   function readProgress() {
     try { const v = JSON.parse(localStorage.getItem(KEY) || '{}'); return v && typeof v === 'object' ? v : {}; }
@@ -96,12 +99,65 @@
     const title=kind==='assistant'?'RBI Assistant':'RBI Grade A';
     $('#page-content').innerHTML=`<section class="placeholder"><span class="placeholder-icon">${kind==='assistant'?'◷':'◈'}</span><div class="mini-label">TRACKER RESERVED</div><h2>${title}</h2><p>This tab is ready for a topic-wise tracker when the applicable official notification is selected. Exam pattern and syllabus have been left blank rather than assumed.</p><div class="placeholder-cards"><article><span>EXAM PATTERN</span><b>To be added</b><small>Based on the chosen notification</small></article><article><span>TOPIC CHECKLIST</span><b>To be added</b><small>Actionable topics with status tracking</small></article></div></section>`;
   }
+  function renderAssistant(){
+    const rbiSections=[...RBI.prelim,...RBI.mains];
+    const rbiTopics=rbiSections.flatMap(section=>section.groups.flatMap(([group,items])=>items.map(topic=>({section,group,topic,id:keyFor(section,group,topic)}))));
+    const rbiDone=rbiTopics.filter(item=>statusOf(item.id)==='Completed').length;
+    const rbiInProgress=rbiTopics.filter(item=>['Learning','Practising','Revision required'].includes(statusOf(item.id))).length;
+    const rbiRevision=rbiTopics.filter(item=>statusOf(item.id)==='Revision required').length;
+    const rbiNotStarted=rbiTopics.length-rbiDone-rbiInProgress;
+    const patternRows=(rows)=>rows.map(([name,questions,marks,minutes])=>`<tr><td>${safe(name)}</td><td>${questions}</td><td>${marks}</td><td>${minutes} min</td></tr>`).join('');
+    $('#page-content').innerHTML=`
+      <section class="dashboard">
+        <article class="progress-overview"><div class="progress-top"><div><div class="mini-label">RBI ASSISTANT PROGRESS</div><h2>${rbiDone===rbiTopics.length?'Every topic checked off':`${rbiDone} <span>/ ${rbiTopics.length}</span>`}</h2><p>practice topics completed</p></div><div class="progress-number">${Math.round(rbiDone/rbiTopics.length*100)}<small>%</small></div></div><div class="progress-track"><i style="width:${Math.round(rbiDone/rbiTopics.length*100)}%"></i></div><div class="progress-foot"><span>Keep your next step small and specific.</span><span>${rbiInProgress} in progress</span></div></article>
+        <article class="metric"><span>NOT STARTED</span><b>${rbiNotStarted}</b><small>practice topics to begin</small></article>
+        <article class="metric"><span>REVISION QUEUE</span><b>${rbiRevision}</b><small>topics to revisit</small></article>
+      </section>
+      <section class="exam-facts">
+        <div class="facts-heading"><div><div class="mini-label">RBI ASSISTANT · PANEL YEAR 2025</div><h2>Exam pattern at a glance</h2></div><button class="quiet-button" id="rbi-reset-progress" type="button">Reset tracker</button></div>
+        <div class="facts-grid"><div class="fact"><span>PRELIMINARY</span><b>100 marks</b><small>100 questions · 60 minutes</small></div><div class="fact"><span>MAIN EXAMINATION</span><b>200 marks</b><small>200 questions · 135 minutes</small></div><div class="fact"><span>WRONG ANSWER</span><b>−0.25 mark</b><small>Deducted in both online tests</small></div><div class="fact"><span>SELECTION</span><b>Prelims → Mains → LPT</b><small>Local language test is mandatory</small></div></div>
+        <details class="rbi-pattern-details"><summary>View section-wise questions and timings</summary><div class="rbi-pattern-columns"><div><b>Preliminary Examination</b><table><thead><tr><th>Test</th><th>Q</th><th>Marks</th><th>Time</th></tr></thead><tbody>${patternRows(RBI.pattern.prelim)}<tr class="pattern-total"><td>Total</td><td>100</td><td>100</td><td>60 min</td></tr></tbody></table></div><div><b>Main Examination</b><table><thead><tr><th>Test</th><th>Q</th><th>Marks</th><th>Time</th></tr></thead><tbody>${patternRows(RBI.pattern.mains)}<tr class="pattern-total"><td>Total</td><td>200</td><td>200</td><td>135 min</td></tr></tbody></table></div></div><p class="rbi-source-note">Each test must be qualified separately. The mandatory Language Proficiency Test checks the office’s official/local language. Pattern source: <a href="https://www.rbi.org.in/Scripts/BS_ViewContent.aspx?Id=4912" target="_blank" rel="noreferrer">RBI Assistant Panel Year 2025 official notice</a>. Check a new notice for changes.</p></details>
+      </section>
+      <section class="tracker-section"><div class="tracker-heading"><div><div class="mini-label">TOPIC CHECKLIST</div><h2>Build coverage one topic at a time.</h2><p>These are practical study areas commonly used to organise preparation. RBI’s notification specifies test names and pattern, but does not publish this topic-by-topic list.</p></div><div class="status-legend"><span><i class="dot learning"></i>In progress</span><span><i class="dot completed"></i>Done</span></div></div>
+      <div class="controls"><label class="search-box"><span>⌕</span><input id="rbi-topic-search" type="search" placeholder="Find a topic…" value="${safe(query)}" aria-label="Search RBI Assistant topics"><kbd>⌘ K</kbd></label><label class="filter-control"><span>Status</span><select id="rbi-status-filter"><option value="all">All statuses</option>${STATUSES.map(s=>`<option value="${s}" ${activeStatus===s?'selected':''}>${s}</option>`).join('')}</select></label></div>
+      <div class="paper-switch"><button class="paper-chip ${activeRbiStage==='all'?'on':''}" data-rbi-stage="all">All stages <small>${rbiTopics.length}</small></button><button class="paper-chip ${activeRbiStage==='prelim'?'on':''}" data-rbi-stage="prelim">Preliminary <small>${RBI.prelim.length} tests</small></button><button class="paper-chip ${activeRbiStage==='mains'?'on':''}" data-rbi-stage="mains">Main <small>${RBI.mains.length} tests</small></button></div>
+      <div class="result-line"><span id="rbi-result-count"></span><button id="rbi-toggle-sections" class="text-button" type="button">Expand all</button></div><div id="rbi-checklist"></div></section>
+      <details class="rules-drawer"><summary>About this topic list</summary><div class="rules-content"><p>The official RBI notice gives the test names, counts, marks and timings. It does not prescribe topic-by-topic chapters. This checklist groups common practice areas to make study progress trackable; use it as a preparation guide, not as an official RBI syllabus or a promise of question coverage.</p><p class="source-note">Pattern and penalty are taken from the RBI Assistant Panel Year 2025 notice linked above. Incorrect answers deduct one-fourth of the marks assigned to that question.</p></div></details>`;
+    const host=$('#rbi-checklist');
+    host.innerHTML='';
+    const visibleSections=activeRbiStage==='prelim'?RBI.prelim:activeRbiStage==='mains'?RBI.mains:rbiSections;
+    let visibleCount=0;
+    host.innerHTML=visibleSections.map(section=>{
+      const groupsHtml=section.groups.map(([group,items],gi)=>{
+        const rows=items.map(topic=>({topic,id:keyFor(section,group,topic)})).filter(item=>searchMatch(`${section.title} ${group} ${item.topic}`)&&(activeStatus==='all'||statusOf(item.id)===activeStatus));
+        if(!rows.length)return '';
+        visibleCount+=rows.length;
+        const done=items.filter(topic=>statusOf(keyFor(section,group,topic))==='Completed').length;
+        return `<details class="topic-group" open data-group="${safe(section.id)}-${gi}"><summary><span>${safe(group)}</span><small>${done} / ${items.length}</small></summary><div class="topic-rows">${rows.map(({topic,id})=>`<div class="topic-row ${statusOf(id)==='Completed'?'is-done':''}"><span class="topic-check ${statusOf(id)==='Completed'?'checked':''}">${statusOf(id)==='Completed'?'✓':''}</span><span class="topic-label">${safe(topic)}</span><select class="topic-status ${badge(statusOf(id))}" data-topic-id="${safe(id)}" aria-label="Status for ${safe(topic)}">${STATUSES.map(s=>`<option ${statusOf(id)===s?'selected':''}>${s}</option>`).join('')}</select></div>`).join('')}</div></details>`;
+      }).join('');
+      if(!groupsHtml)return '';
+      const sectionTopics=rbiTopics.filter(item=>item.section.id===section.id);
+      const done=sectionTopics.filter(item=>statusOf(item.id)==='Completed').length;
+      const stage=RBI.prelim.includes(section)?'PRELIMINARY':'MAIN EXAMINATION';
+      const index=(RBI.prelim.includes(section)?RBI.prelim:RBI.mains).indexOf(section)+1;
+      const pct=sectionTopics.length?Math.round(done/sectionTopics.length*100):0;
+      return `<details class="syllabus-section" data-section="${safe(section.id)}" ${rbiOpenSections.has(section.id)||query||activeStatus!=='all'?'open':''}><summary class="section-summary"><span class="section-no">${String(index).padStart(2,'0')}</span><span class="section-title-wrap"><small>${stage}</small><b>${safe(section.title)}</b></span><span class="section-progress"><span>${done}/${sectionTopics.length}</span><i><u style="width:${pct}%"></u></i></span><span class="chevron">⌄</span></summary><div class="section-body">${groupsHtml}</div></details>`;
+    }).join('');
+    $('#rbi-result-count').textContent=visibleCount?`${visibleCount} ${visibleCount===1?'topic':'topics'} shown`:'No topics match your filters. Try a different search or status.';
+    $('#rbi-topic-search').addEventListener('input',e=>{query=e.target.value;renderAssistant();});
+    $('#rbi-status-filter').addEventListener('change',e=>{activeStatus=e.target.value;renderAssistant();});
+    $$('.paper-chip[data-rbi-stage]').forEach(button=>button.addEventListener('click',()=>{activeRbiStage=button.dataset.rbiStage;renderAssistant();}));
+    $('#rbi-toggle-sections').addEventListener('click',()=>{const nodes=$$('#rbi-checklist .syllabus-section');const open=nodes.some(node=>!node.open);nodes.forEach(node=>node.open=open);rbiOpenSections=new Set(open?nodes.map(node=>node.dataset.section):[]);$('#rbi-toggle-sections').textContent=open?'Collapse all':'Expand all';});
+    host.querySelectorAll('.topic-status').forEach(select=>select.addEventListener('change',()=>{progress[select.dataset.topicId]={status:select.value,updatedAt:Date.now()};try{localStorage.setItem(KEY,JSON.stringify(progress));}catch{};rbiOpenSections=new Set($$('#rbi-checklist .syllabus-section[open]').map(node=>node.dataset.section));renderAssistant();}));
+    host.querySelectorAll('.syllabus-section').forEach(details=>details.addEventListener('toggle',()=>{rbiOpenSections=new Set($$('#rbi-checklist .syllabus-section[open]').map(node=>node.dataset.section));}));
+    $('#rbi-reset-progress').addEventListener('click',()=>{if(!confirm('Reset all RBI Assistant topic statuses on this device?'))return;Object.keys(progress).filter(id=>id.startsWith('rbi-')).forEach(id=>delete progress[id]);try{localStorage.setItem(KEY,JSON.stringify(progress));}catch{};renderAssistant();});
+  }
   function setExam(exam){
     activeExam=exam;
     const labels={icar:'ICAR T-3 / T-4',assistant:'RBI Assistant',gradea:'RBI Grade A'};
     $('#breadcrumb-title').textContent=labels[exam];
     $$('.nav-item,.exam-tab').forEach(b=>{const yes=b.dataset.exam===exam;b.classList.toggle('active',b.classList.contains('nav-item')&&yes);b.classList.toggle('selected',b.classList.contains('exam-tab')&&yes);if(b.classList.contains('exam-tab'))b.setAttribute('aria-selected',String(yes));});
-    if(exam==='icar')renderHeader();else renderPlaceholder(exam);
+    if(exam==='icar')renderHeader();else if(exam==='assistant')renderAssistant();else renderPlaceholder(exam);
   }
   $$('.nav-item,.exam-tab').forEach(b=>b.addEventListener('click',()=>setExam(b.dataset.exam)));
   document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'&&activeExam==='icar'){e.preventDefault();$('#topic-search')?.focus();}});
