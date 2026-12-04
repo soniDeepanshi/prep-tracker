@@ -37,3 +37,10 @@ The RBI Assistant tab includes the official stage and section structure, plus a 
 Pattern verified against the [official RBI Assistant Panel Year 2025 notice](https://www.rbi.org.in/Scripts/BS_ViewContent.aspx?Id=4912): Prelims has 100 questions/100 marks in 60 minutes; Mains has 200 questions/200 marks in 135 minutes. Both tests use separately timed sections and deduct one-fourth of the question's marks for a wrong answer. Selection also includes a mandatory Language Proficiency Test in the relevant local language. Recheck the next notice for any changes.
 
 RBI Grade A remains a placeholder until its applicable official notification is selected.
+
+## RBI Grade A tracker
+
+The RBI Grade A tab is based on the attached RBI Services Board notification, Adv. No. RBISB/DA/03/2026-27, Appendix II. It covers the Grade A (General) post in the CSG cadre. The notice schedules the CBT for January 18, 2027 and specifies Paper I's four objective tests, Paper II's descriptive English tasks, Personal Interaction, marks, durations, negative marking and language rules.
+
+The notification names test areas but does not provide chapter-by-chapter topics for Reasoning, Quantitative Aptitude, English Language or General Awareness. The checklist therefore tracks exact notice-defined tests and practical study actions without presenting invented chapter lists as official syllabus. Paper II tracks two 10-mark essays and one 10-mark précis. Personal Interaction tracks the two Group Activities (10 marks each) and the 20-mark Interview, including the notice's group discussion and case-study formats.
+
