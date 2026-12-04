@@ -153,3 +153,43 @@ window.RBI_ASSISTANT = {
     mains:[['Test of Reasoning',40,40,30],['Test of English Language',40,40,30],['Test of Numerical Ability',40,40,30],['Test of General Awareness',40,40,25],['Test of Computer Knowledge',40,40,20]]
   }
 };
+
+/* Source: RBI Services Board Adv. No. RBISB/DA/03/2026-27, Appendix II. */
+window.RBI_GRADE_A = {
+  cbt: [
+    { id:'gradea-reasoning', title:'Reasoning', meta:'PAPER I · OBJECTIVE · 50 QUESTIONS · 50 MARKS · 45 MINUTES', groups:[
+      ['Study and practice cycle', ['Organize practice by topic using your chosen study source', 'Complete a 50-question Reasoning practice set', 'Attempt a timed 45-minute Reasoning section', 'Review errors and update your revision list']]
+    ]},
+    { id:'gradea-quant', title:'Quantitative Aptitude including Data Analysis & Interpretation', meta:'PAPER I · OBJECTIVE · 50 QUESTIONS · 50 MARKS · 45 MINUTES', groups:[
+      ['Study and practice cycle', ['Organize Quantitative Aptitude practice by topic using your chosen study source', 'Practice Data Analysis & Interpretation question sets', 'Complete a 50-question mixed practice set', 'Attempt a timed 45-minute section', 'Review calculations, errors and weak areas']]
+    ]},
+    { id:'gradea-english', title:'English Language', meta:'PAPER I · OBJECTIVE · 20 QUESTIONS · 20 MARKS · 15 MINUTES', groups:[
+      ['Study and practice cycle', ['Practice English Language question sets', 'Complete a timed 20-question, 15-minute section', 'Review incorrect answers and record recurring errors']]
+    ]},
+    { id:'gradea-awareness', title:'General Awareness', meta:'PAPER I · OBJECTIVE · 50 QUESTIONS · 50 MARKS · 30 MINUTES', groups:[
+      ['Study and practice cycle', ['Organize General Awareness revision using your chosen study source', 'Complete a 50-question General Awareness practice set', 'Attempt a timed 30-minute section', 'Review missed questions and revisit weak areas']]
+    ]},
+    { id:'gradea-essay-1', title:'Short Essay 1', meta:'PAPER II · DESCRIPTIVE · 10 MARKS', groups:[
+      ['Writing practice', ['Draft one short essay', 'Type the essay using a keyboard', 'Review structure, clarity and language']]
+    ]},
+    { id:'gradea-essay-2', title:'Short Essay 2', meta:'PAPER II · DESCRIPTIVE · 10 MARKS', groups:[
+      ['Writing practice', ['Draft a second short essay', 'Type the essay using a keyboard', 'Review structure, clarity and language']]
+    ]},
+    { id:'gradea-precis', title:'Precis Writing', meta:'PAPER II · DESCRIPTIVE · 10 MARKS', groups:[
+      ['Writing practice', ['Write a précis from a passage', 'Type the précis using a keyboard', 'Check that the central meaning is retained and wording is concise']]
+    ]},
+    { id:'gradea-group', title:'Group Activities', meta:'PERSONAL INTERACTION · 20 MARKS · TWO ACTIVITIES OF 10 MARKS EACH', groups:[
+      ['Formats named in the notice', ['Practice a structured group discussion on a current banking, economy or policy topic', 'Practice a group activity based on a case study', 'Complete two practice activities in one sitting']]
+    ]},
+    { id:'gradea-interview', title:'Interview', meta:'PERSONAL INTERACTION · 20 MARKS', groups:[
+      ['Interview practice', ['Prepare and deliver a mock interview', 'Practice concise, structured answers aloud', 'Review the mock and note improvements for the next round']]
+    ]}
+  ],
+  pattern: [
+    ['Paper I · Reasoning',50,50,45],
+    ['Paper I · Quantitative Aptitude including Data Analysis & Interpretation',50,50,45],
+    ['Paper I · English Language',20,20,15],
+    ['Paper I · General Awareness',50,50,30],
+    ['Paper II · English Language (descriptive)',3,30,45]
+  ]
+};
