@@ -3,6 +3,7 @@
   const STATUSES = ['Not started', 'Learning', 'Practising', 'Revision required', 'Completed'];
   const DATA = window.ICAR_SYLLABUS;
   const RBI = window.RBI_ASSISTANT;
+  const GRADEA = window.RBI_GRADE_A;
   const $ = (s, root=document) => root.querySelector(s);
   const $$ = (s, root=document) => [...root.querySelectorAll(s)];
   let activeExam = 'icar';
@@ -13,6 +14,8 @@
   let progress = readProgress();
   let openSections = new Set([DATA.prelim[0].id]);
   let rbiOpenSections = new Set([RBI.prelim[0].id]);
+  let gradeAStage = 'all';
+  let gradeAOpenSections = new Set([GRADEA.cbt[0].id]);
 
   function readProgress() {
     try { const v = JSON.parse(localStorage.getItem(KEY) || '{}'); return v && typeof v === 'object' ? v : {}; }
@@ -152,12 +155,67 @@
     host.querySelectorAll('.syllabus-section').forEach(details=>details.addEventListener('toggle',()=>{rbiOpenSections=new Set($$('#rbi-checklist .syllabus-section[open]').map(node=>node.dataset.section));}));
     $('#rbi-reset-progress').addEventListener('click',()=>{if(!confirm('Reset all RBI Assistant topic statuses on this device?'))return;Object.keys(progress).filter(id=>id.startsWith('rbi-')).forEach(id=>delete progress[id]);try{localStorage.setItem(KEY,JSON.stringify(progress));}catch{};renderAssistant();});
   }
+  function renderGradeA(){
+    const sections=GRADEA.cbt;
+    const allTopics=sections.flatMap(section=>section.groups.flatMap(([group,items])=>items.map(topic=>({section,group,topic,id:keyFor(section,group,topic)}))));
+    const done=allTopics.filter(item=>statusOf(item.id)==='Completed').length;
+    const inProgress=allTopics.filter(item=>['Learning','Practising','Revision required'].includes(statusOf(item.id))).length;
+    const revision=allTopics.filter(item=>statusOf(item.id)==='Revision required').length;
+    const notStarted=allTopics.length-done-inProgress;
+    const cbtSections=sections.filter(section=>section.id.startsWith('gradea-')&&!['gradea-group','gradea-interview'].includes(section.id));
+    const interactionSections=sections.filter(section=>['gradea-group','gradea-interview'].includes(section.id));
+    const visibleSections=gradeAStage==='cbt'?cbtSections:gradeAStage==='interaction'?interactionSections:sections;
+    const stageName=section=>['gradea-group','gradea-interview'].includes(section.id)?'PERSONAL INTERACTION':section.id==='gradea-essay-1'||section.id==='gradea-essay-2'||section.id==='gradea-precis'?'PAPER II · DESCRIPTIVE':'PAPER I · OBJECTIVE';
+    const stageTopics=stage=>allTopics.filter(item=>stage==='cbt'?cbtSections.includes(item.section):stage==='interaction'?interactionSections.includes(item.section):true);
+    const countDone=items=>items.filter(item=>statusOf(item.id)==='Completed').length;
+    const patternRows=GRADEA.pattern.map(([name,questions,marks,minutes])=>`<tr><td>${safe(name)}</td><td>${questions}</td><td>${marks}</td><td>${minutes} min</td></tr>`).join('');
+    $('#page-content').innerHTML=`
+      <section class="dashboard">
+        <article class="progress-overview"><div class="progress-top"><div><div class="mini-label">RBI GRADE A · GENERAL · CSG</div><h2>${done===allTopics.length?'Every step checked off':`${done} <span>/ ${allTopics.length}</span>`}</h2><p>preparation steps completed</p></div><div class="progress-number">${Math.round(done/allTopics.length*100)}<small>%</small></div></div><div class="progress-track"><i style="width:${Math.round(done/allTopics.length*100)}%"></i></div><div class="progress-foot"><span>Progress saved on this device.</span><span>${inProgress} in progress</span></div></article>
+        <article class="metric"><span>NOT STARTED</span><b>${notStarted}</b><small>steps to begin</small></article><article class="metric"><span>REVISION QUEUE</span><b>${revision}</b><small>steps to revisit</small></article>
+      </section>
+      <section class="exam-facts">
+        <div class="facts-heading"><div><div class="mini-label">RBI SERVICES BOARD · ADV. NO. RBISB/DA/03/2026-27</div><h2>Grade A (General) · CSG cadre</h2></div><button class="quiet-button" id="gradea-reset-progress" type="button">Reset tracker</button></div>
+        <div class="facts-grid"><div class="fact"><span>ONLINE / CBT</span><b>200 marks</b><small>Paper I + Paper II · 180 min</small></div><div class="fact"><span>PAPER I</span><b>170 questions · 170 marks</b><small>4 separately timed objective tests</small></div><div class="fact"><span>PAPER II</span><b>3 questions · 30 marks</b><small>2 essays + 1 précis · 45 min</small></div><div class="fact"><span>FINAL MERIT</span><b>240 marks</b><small>CBT 200 + Group Activities 20 + Interview 20</small></div></div>
+        <details class="rbi-pattern-details"><summary>View exact test marks, timings and selection rules</summary><div class="rbi-pattern-columns gradea-pattern-columns"><div><b>Online / Computer Based Test</b><table><thead><tr><th>Test</th><th>Q</th><th>Marks</th><th>Time</th></tr></thead><tbody>${patternRows}<tr class="pattern-total"><td>Total</td><td>173</td><td>200</td><td>180 min</td></tr></tbody></table></div><div class="gradea-rules"><b>Marking and next steps</b><ul><li>Paper I: one-third of the marks assigned to a question is deducted for each wrong answer.</li><li>No negative marking is specified for descriptive Paper II in this notice.</li><li>Minimum marks are required separately in each Paper I test and in its aggregate.</li><li>Paper II is assessed only for candidates meeting Paper I qualifying requirements and the prescribed cutoff.</li><li>Personal Interaction: two Group Activities (10 marks each) and Interview (20 marks).</li><li>Group Activity includes a structured discussion on a current banking, economy or policy topic and a case-study activity.</li><li>Exam language: Hindi and English, except English Language papers; typed descriptive answers.</li></ul></div></div><p class="rbi-source-note">The notice schedules the CBT for 18 January 2027. Group Activities and Interview together carry 40 marks. Source: <a href="https://rbidocs.rbi.org.in/rdocs/content/pdfs/DARODR04122026_AP2.pdf" target="_blank" rel="noreferrer">RBI Services Board notification, Appendix II</a>. The notification names test areas and assessment formats but does not provide a chapter-wise syllabus.</p></details>
+      </section>
+      <section class="tracker-section"><div class="tracker-heading"><div><div class="mini-label">GRADE A PREPARATION CHECKLIST</div><h2>Track the notice-defined tests and tasks.</h2><p>The CBT test areas below use the notice’s exact names. Since it gives no chapter list, topic-specific practice is left to the study source you choose.</p></div><div class="status-legend"><span><i class="dot learning"></i>In progress</span><span><i class="dot completed"></i>Done</span></div></div>
+        <div class="controls"><label class="search-box"><span>⌕</span><input id="gradea-topic-search" type="search" placeholder="Find a test or task…" value="${safe(query)}" aria-label="Search Grade A checklist"><kbd>⌘ K</kbd></label><label class="filter-control"><span>Status</span><select id="gradea-status-filter"><option value="all">All statuses</option>${STATUSES.map(status=>`<option value="${status}" ${activeStatus===status?'selected':''}>${status}</option>`).join('')}</select></label></div>
+        <div class="paper-switch"><button class="paper-chip ${gradeAStage==='all'?'on':''}" data-gradea-stage="all">All steps <small>${allTopics.length}</small></button><button class="paper-chip ${gradeAStage==='cbt'?'on':''}" data-gradea-stage="cbt">CBT <small>${stageTopics('cbt').length}</small></button><button class="paper-chip ${gradeAStage==='interaction'?'on':''}" data-gradea-stage="interaction">Personal Interaction <small>${stageTopics('interaction').length}</small></button></div>
+        <div class="result-line"><span id="gradea-result-count"></span><button id="gradea-toggle-sections" class="text-button" type="button">Expand all</button></div><div id="gradea-checklist"></div>
+      </section>
+      <details class="rules-drawer"><summary>About this Grade A checklist</summary><div class="rules-content"><p>The notification defines four objective Paper I tests, one descriptive Paper II English test, and Personal Interaction with Group Activities and an Interview. It does not state chapter-wise topics for Reasoning, Quantitative Aptitude, English Language or General Awareness. The short practice steps here are planning prompts, not claimed syllabus topics.</p><p class="source-note">All marks, question counts, durations, negative marking, language and selection details shown above come from the attached RBI Services Board notice, Appendix II.</p></div></details>`;
+    const host=$('#gradea-checklist');
+    const currentOpen=new Set($$('#gradea-checklist .syllabus-section[open]').map(node=>node.dataset.section));
+    if(currentOpen.size)gradeAOpenSections=currentOpen;
+    let visibleCount=0;
+    host.innerHTML=visibleSections.map(section=>{
+      const groupsHtml=section.groups.map(([group,items],gi)=>{
+        const rows=items.map(topic=>({topic,id:keyFor(section,group,topic)})).filter(item=>searchMatch(`${section.title} ${group} ${item.topic}`)&&(activeStatus==='all'||statusOf(item.id)===activeStatus));
+        if(!rows.length)return '';
+        visibleCount+=rows.length;
+        const groupDone=items.filter(topic=>statusOf(keyFor(section,group,topic))==='Completed').length;
+        return `<details class="topic-group" open><summary><span>${safe(group)}</span><small>${groupDone} / ${items.length}</small></summary><div class="topic-rows">${rows.map(({topic,id})=>`<div class="topic-row ${statusOf(id)==='Completed'?'is-done':''}"><span class="topic-check ${statusOf(id)==='Completed'?'checked':''}">${statusOf(id)==='Completed'?'✓':''}</span><span class="topic-label">${safe(topic)}</span><select class="topic-status ${badge(statusOf(id))}" data-topic-id="${safe(id)}" aria-label="Status for ${safe(topic)}">${STATUSES.map(status=>`<option ${statusOf(id)===status?'selected':''}>${status}</option>`).join('')}</select></div>`).join('')}</div></details>`;
+      }).join('');
+      if(!groupsHtml)return '';
+      const sectionItems=allTopics.filter(item=>item.section.id===section.id), sectionDone=countDone(sectionItems), pct=sectionItems.length?Math.round(sectionDone/sectionItems.length*100):0;
+      return `<details class="syllabus-section" data-section="${safe(section.id)}" ${gradeAOpenSections.has(section.id)||query||activeStatus!=='all'?'open':''}><summary class="section-summary"><span class="section-no">${String(sections.indexOf(section)+1).padStart(2,'0')}</span><span class="section-title-wrap"><small>${stageName(section)}</small><b>${safe(section.title)}</b><em>${safe(section.meta)}</em></span><span class="section-progress"><span>${sectionDone}/${sectionItems.length}</span><i><u style="width:${pct}%"></u></i></span><span class="chevron">⌄</span></summary><div class="section-body">${groupsHtml}</div></details>`;
+    }).join('');
+    $('#gradea-result-count').textContent=visibleCount?`${visibleCount} ${visibleCount===1?'step':'steps'} shown`:'No steps match your filters.';
+    $('#gradea-topic-search').addEventListener('input',event=>{query=event.target.value;renderGradeA();});
+    $('#gradea-status-filter').addEventListener('change',event=>{activeStatus=event.target.value;renderGradeA();});
+    $$('[data-gradea-stage]').forEach(button=>button.addEventListener('click',()=>{gradeAStage=button.dataset.gradeaStage;renderGradeA();}));
+    $('#gradea-toggle-sections').addEventListener('click',()=>{const nodes=$$('#gradea-checklist .syllabus-section');const open=nodes.some(node=>!node.open);nodes.forEach(node=>node.open=open);gradeAOpenSections=new Set(open?nodes.map(node=>node.dataset.section):[]);$('#gradea-toggle-sections').textContent=open?'Collapse all':'Expand all';});
+    host.querySelectorAll('.topic-status').forEach(select=>select.addEventListener('change',()=>{progress[select.dataset.topicId]={status:select.value,updatedAt:Date.now()};try{localStorage.setItem(KEY,JSON.stringify(progress));}catch{};gradeAOpenSections=new Set($$('#gradea-checklist .syllabus-section[open]').map(node=>node.dataset.section));renderGradeA();}));
+    host.querySelectorAll('.syllabus-section').forEach(details=>details.addEventListener('toggle',()=>{gradeAOpenSections=new Set($$('#gradea-checklist .syllabus-section[open]').map(node=>node.dataset.section));}));
+    $('#gradea-reset-progress').addEventListener('click',()=>{if(!confirm('Reset all RBI Grade A progress saved on this device?'))return;Object.keys(progress).filter(id=>id.startsWith('gradea-')).forEach(id=>delete progress[id]);try{localStorage.setItem(KEY,JSON.stringify(progress));}catch{};renderGradeA();});
+  }
   function setExam(exam){
     activeExam=exam;
     const labels={icar:'ICAR T-3 / T-4',assistant:'RBI Assistant',gradea:'RBI Grade A'};
     $('#breadcrumb-title').textContent=labels[exam];
     $$('.nav-item,.exam-tab').forEach(b=>{const yes=b.dataset.exam===exam;b.classList.toggle('active',b.classList.contains('nav-item')&&yes);b.classList.toggle('selected',b.classList.contains('exam-tab')&&yes);if(b.classList.contains('exam-tab'))b.setAttribute('aria-selected',String(yes));});
-    if(exam==='icar')renderHeader();else if(exam==='assistant')renderAssistant();else renderPlaceholder(exam);
+    if(exam==='icar')renderHeader();else if(exam==='assistant')renderAssistant();else renderGradeA();
   }
   $$('.nav-item,.exam-tab').forEach(b=>b.addEventListener('click',()=>setExam(b.dataset.exam)));
   document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'&&activeExam==='icar'){e.preventDefault();$('#topic-search')?.focus();}});
