@@ -154,20 +154,40 @@ window.RBI_ASSISTANT = {
   }
 };
 
-/* Source: RBI Services Board Adv. No. RBISB/DA/03/2026-27, Appendix II. */
+/* Pattern source: RBI Services Board Adv. No. RBISB/DA/03/2026-27, Appendix II.
+   Chapter-topic guide: user-supplied RBI-Grade-A-Syllabus-exam.pdf (Adda247).
+   Treat chapter lists as preparation guidance, not official RBI topic-by-topic weightage. */
 window.RBI_GRADE_A = {
   cbt: [
     { id:'gradea-reasoning', title:'Reasoning', meta:'PAPER I · OBJECTIVE · 50 QUESTIONS · 50 MARKS · 45 MINUTES', groups:[
-      ['Study and practice cycle', ['Organize practice by topic using your chosen study source', 'Complete a 50-question Reasoning practice set', 'Attempt a timed 45-minute Reasoning section', 'Review errors and update your revision list']]
+      ['Puzzles and seating arrangement', ['Linear seating', 'Circular seating', 'Square or rectangular seating', 'Parallel seating', 'Facing north or south', 'Facing centre or outside', 'Floor-based puzzles', 'Box-based puzzles', 'Month/date puzzles', 'Day-based puzzles', 'Scheduling puzzles', 'Distribution puzzles', 'Selection puzzles', 'Comparison puzzles', 'Age-based puzzles', 'Ranking-based puzzles', 'Blood relation puzzles', 'Multiple-variable puzzles']],
+      ['Logical reasoning', ['Syllogism', 'Inequality', 'Coding-decoding', 'Direction sense', 'Blood relations', 'Ranking and order', 'Alphanumeric series', 'Number and letter series', 'Input-output']],
+      ['Critical reasoning', ['Statement and assumption', 'Statement and conclusion', 'Statement and argument', 'Cause and effect', 'Course of action', 'Strengthening or weakening arguments', 'Inference', 'Decision making']],
+      ['Miscellaneous reasoning', ['Data sufficiency', 'Coded inequalities', 'Coded blood relations', 'Logical sequence', 'Mathematical operations', 'Analogy', 'Classification']]
     ]},
     { id:'gradea-quant', title:'Quantitative Aptitude including Data Analysis & Interpretation', meta:'PAPER I · OBJECTIVE · 50 QUESTIONS · 50 MARKS · 45 MINUTES', groups:[
-      ['Study and practice cycle', ['Organize Quantitative Aptitude practice by topic using your chosen study source', 'Practice Data Analysis & Interpretation question sets', 'Complete a 50-question mixed practice set', 'Attempt a timed 45-minute section', 'Review calculations, errors and weak areas']]
+      ['Number system', ['Natural numbers', 'Whole numbers', 'Integers', 'Rational and irrational numbers', 'Divisibility rules', 'Factors and multiples', 'HCF and LCM', 'Remainders', 'Unit digit', 'Last two or three digits', 'Number series', 'Simplification', 'Approximation']],
+      ['Arithmetic', ['Basic percentage', 'Percentage increase and decrease', 'Successive percentage change', 'Population-based problems', 'Expenditure and income', 'Basic ratio', 'Compound ratio', 'Direct proportion', 'Inverse proportion', 'Partnership', 'Simple average', 'Weighted average', 'Average age', 'Average speed', 'Cost price', 'Selling price', 'Marked price', 'Discount', 'Successive discounts', 'Profit/loss percentage', 'Simple interest', 'Compound interest', 'Difference between SI and CI', 'Installments', 'Effective rate', 'Work efficiency', 'Work and wages', 'Pipes and cisterns', 'Combined work', 'Basic speed-distance-time', 'Relative speed', 'Trains', 'Boats and streams', 'Races', 'Basic mixtures', 'Replacement', 'Alligation']],
+      ['Data interpretation', ['Tabular DI', 'Bar graph', 'Line graph', 'Pie chart', 'Caselet DI', 'Missing DI', 'Data comparison', 'Percentage-based DI', 'Ratio-based DI', 'Average-based DI']],
+      ['Geometry and mensuration', ['Lines and angles', 'Triangles', 'Quadrilaterals', 'Circles', 'Area', 'Perimeter', 'Volume', 'Surface area']],
+      ['Permutation and combination', ['Basic counting', 'Arrangement', 'Selection']],
+      ['Probability', ['Basic probability', 'Conditional probability', 'Probability using permutation and combination']],
+      ['Data sufficiency', ['Arithmetic-based', 'Algebra-based', 'Quantity comparison']],
+      ['Timed practice cycle', ['Complete a 50-question mixed Quantitative Aptitude practice set', 'Attempt a timed 45-minute section', 'Review calculations, errors and weak areas']]
     ]},
     { id:'gradea-english', title:'English Language', meta:'PAPER I · OBJECTIVE · 20 QUESTIONS · 20 MARKS · 15 MINUTES', groups:[
-      ['Study and practice cycle', ['Practice English Language question sets', 'Complete a timed 20-question, 15-minute section', 'Review incorrect answers and record recurring errors']]
+      ['Reading comprehension', ['Factual passages', 'Analytical passages', 'Economic/business passages', 'Social issues passages', 'Current affairs-based passages', 'Inference-based questions', 'Main idea', 'Tone', 'Vocabulary in context', 'Statement-based questions']],
+      ['Grammar', ['Subject-verb agreement', 'Tenses', 'Articles', 'Prepositions', 'Conjunctions', 'Pronouns', 'Adjectives', 'Adverbs', 'Modals', 'Conditional sentences', 'Active/passive voice', 'Direct/indirect speech', 'Parallelism', 'Sentence structure']],
+      ['Error detection', ['Grammatical errors', 'Usage errors', 'Subject-verb agreement', 'Tense errors', 'Preposition errors', 'Article errors']],
+      ['Vocabulary', ['Synonyms', 'Antonyms', 'One-word substitution', 'Idioms and phrases', 'Contextual vocabulary', 'Phrasal verbs']],
+      ['Sentence-based questions', ['Sentence rearrangement', 'Para jumbles', 'Sentence completion', 'Fill in the blanks', 'Cloze test', 'Sentence improvement']],
+      ['Timed practice', ['Complete a timed 20-question, 15-minute section', 'Review incorrect answers and record recurring errors']]
     ]},
     { id:'gradea-awareness', title:'General Awareness', meta:'PAPER I · OBJECTIVE · 50 QUESTIONS · 50 MARKS · 30 MINUTES', groups:[
-      ['Study and practice cycle', ['Organize General Awareness revision using your chosen study source', 'Complete a 50-question General Awareness practice set', 'Attempt a timed 30-minute section', 'Review missed questions and revisit weak areas']]
+      ['Banking and economy', ['Banking system, bank types, banking terms and reforms', 'NPAs and Basel norms', 'RBI functions, MPC and monetary policy tools', 'Policy rates, liquidity management and RBI regulations', 'Financial markets and institutions', 'Bonds, equity, mutual funds, ETFs and derivatives', 'GDP, inflation, fiscal policy and unemployment', 'Balance of Payments, exchange rates and economic indicators']],
+      ['Government, reports and institutions', ['Central government schemes: objectives, beneficiaries, ministries, funding and updates', 'Union Budget, allocations and fiscal indicators', 'Economic Survey findings', 'Major reports and indices from RBI, IMF, World Bank, UN and NITI Aayog', 'International organisations: IMF, World Bank, WTO, UN, WHO, ADB, AIIB, BIS and OECD', 'Static banking and financial GK: headquarters, regulators, institutions, terminology and committees']],
+      ['Current affairs and general awareness', ['National current affairs: initiatives, appointments, awards, events, committees and bills/Acts', 'International current affairs: summits, agreements, organisations, appointments and global events', 'Agriculture and rural development: schemes, MSP, crops, irrigation, rural credit and NABARD', 'Science and technology: space, AI, biotechnology, defence and digital technology', 'Environment and ecology: climate change, COP, biodiversity, conventions and renewable energy', 'Defence and security: exercises, acquisitions, missiles and organisations', 'Awards and honours', 'Appointments', 'Sports: tournaments, winners, venues and records', 'Books and authors', 'Important days and themes', 'Places in news', 'Miscellaneous current affairs: obituaries, GI tags, rankings, summits, personalities and firsts']],
+      ['Timed practice', ['Complete a 50-question General Awareness practice set', 'Attempt a timed 30-minute section', 'Review missed questions and revisit weak areas']]
     ]},
     { id:'gradea-essay-1', title:'Short Essay 1', meta:'PAPER II · DESCRIPTIVE · 10 MARKS', groups:[
       ['Writing practice', ['Draft one short essay', 'Type the essay using a keyboard', 'Review structure, clarity and language']]
