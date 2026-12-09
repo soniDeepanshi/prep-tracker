@@ -4,6 +4,7 @@
   const DATA = window.ICAR_SYLLABUS;
   const RBI = window.RBI_ASSISTANT;
   const GRADEA = window.RBI_GRADE_A;
+  const BHEL = window.BHEL_SYLLABUS;
   const $ = (s, root=document) => root.querySelector(s);
   const $$ = (s, root=document) => [...root.querySelectorAll(s)];
   let activeExam = 'icar';
@@ -15,6 +16,8 @@
   let openSections = new Set([DATA.prelim[0].id]);
   let rbiOpenSections = new Set([RBI.prelim[0].id]);
   let gradeAStage = 'all';
+  let bhelScope = 'all';
+  let bhelOpenSections = new Set([BHEL.common[0].id]);
   let gradeAOpenSections = new Set([GRADEA.cbt[0].id]);
 
   function readProgress() {
@@ -210,14 +213,65 @@
     host.querySelectorAll('.syllabus-section').forEach(details=>details.addEventListener('toggle',()=>{gradeAOpenSections=new Set($$('#gradea-checklist .syllabus-section[open]').map(node=>node.dataset.section));}));
     $('#gradea-reset-progress').addEventListener('click',()=>{if(!confirm('Reset all RBI Grade A progress saved on this device?'))return;Object.keys(progress).filter(id=>id.startsWith('gradea-')).forEach(id=>delete progress[id]);try{localStorage.setItem(KEY,JSON.stringify(progress));}catch{};renderGradeA();});
   }
+  function renderBHEL(){
+    const sections=[...BHEL.common,...BHEL.discipline];
+    const allTopics=sections.flatMap(section=>section.groups.flatMap(([group,items])=>items.map(topic=>({section,group,topic,id:keyFor(section,group,topic)}))));
+    const done=allTopics.filter(item=>statusOf(item.id)==='Completed').length;
+    const inProgress=allTopics.filter(item=>['Learning','Practising','Revision required'].includes(statusOf(item.id))).length;
+    const revision=allTopics.filter(item=>statusOf(item.id)==='Revision required').length;
+    const notStarted=allTopics.length-done-inProgress;
+    const visibleSections=bhelScope==='common'?BHEL.common:bhelScope==='discipline'?BHEL.discipline:sections;
+    const patternRows=BHEL.pattern.map(([name,questions,marks])=>`<tr><td>${safe(name)}</td><td>${questions}</td><td>${marks}</td></tr>`).join('');
+    $('#page-content').innerHTML=`
+      <section class="dashboard">
+        <article class="progress-overview"><div class="progress-top"><div><div class="mini-label">BHEL CS/IT PROGRESS</div><h2>${done===allTopics.length?'Every topic checked off':`${done} <span>/ ${allTopics.length}</span>`}</h2><p>syllabus items completed</p></div><div class="progress-number">${Math.round(done/allTopics.length*100)}<small>%</small></div></div><div class="progress-track"><i style="width:${Math.round(done/allTopics.length*100)}%"></i></div><div class="progress-foot"><span>Progress is saved on this device.</span><span>${inProgress} in progress</span></div></article>
+        <article class="metric"><span>NOT STARTED</span><b>${notStarted}</b><small>items to begin</small></article><article class="metric"><span>REVISION QUEUE</span><b>${revision}</b><small>items to revisit</small></article>
+      </section>
+      <section class="exam-facts">
+        <div class="facts-heading"><div><div class="mini-label">BHEL ENGINEER / EXECUTIVE TRAINEES</div><h2>Exam pattern at a glance</h2></div><button class="quiet-button" id="bhel-reset-progress" type="button">Reset tracker</button></div>
+        <div class="facts-grid"><div class="fact"><span>QUESTION PAPER</span><b>240 questions</b><small>Objective type · four options</small></div><div class="fact"><span>TOTAL TIME</span><b>150 minutes</b><small>One overall test duration</small></div><div class="fact"><span>MARKING</span><b>+1 / −0.25</b><small>Per correct / wrong answer</small></div><div class="fact"><span>LANGUAGE</span><b>Hindi &amp; English</b><small>General English is in English only</small></div></div>
+        <details class="rbi-pattern-details"><summary>View section-wise questions, marks and test rules</summary><div class="rbi-pattern-columns"><div><b>Engineer / Executive Trainee</b><table><thead><tr><th>Section</th><th>Questions</th><th>Marks</th></tr></thead><tbody>${patternRows}<tr class="pattern-total"><td>Total</td><td>240</td><td>240</td></tr></tbody></table></div><div class="gradea-rules"><b>Rules from the 2026 pattern PDF</b><ul><li>All 240 questions are objective multiple-choice questions with four options numbered (1) to (4).</li><li>The paper is bilingual in Hindi and English. If versions differ, English is authentic.</li><li>General English questions are in English only.</li><li>One mark is awarded per correct answer; one-fourth mark is deducted per wrong answer.</li><li>The paper gives 150 minutes for the full test; the pattern does not list separate section timers.</li></ul></div></div><p class="rbi-source-note">Sources: <a href="https://careers.bhel.in/et_st_2027/ET%20Exam%20Syllabus.pdf" target="_blank" rel="noreferrer">ET Exam Syllabus</a> (common sections and CSE &amp; IT Engineering syllabus, including ten discipline topics) and <a href="https://careers.bhel.in/et_st_2027/BHEL%20Exam%20Pattern_2026.pdf" target="_blank" rel="noreferrer">BHEL Exam Pattern 2026</a> (Engineer/Executive Trainees section).</p></details>
+      </section>
+      <section class="tracker-section"><div class="tracker-heading"><div><div class="mini-label">TOPIC CHECKLIST</div><h2>Track each syllabus item.</h2><p>Common-test items and all ten CSE &amp; IT discipline topics are split into smaller checkable lines directly from the supplied syllabus.</p></div><div class="status-legend"><span><i class="dot learning"></i>In progress</span><span><i class="dot completed"></i>Done</span></div></div>
+        <div class="controls"><label class="search-box"><span>⌕</span><input id="bhel-topic-search" type="search" placeholder="Find a topic…" value="${safe(query)}" aria-label="Search BHEL syllabus topics"><kbd>⌘ K</kbd></label><label class="filter-control"><span>Status</span><select id="bhel-status-filter"><option value="all">All statuses</option>${STATUSES.map(status=>`<option value="${status}" ${activeStatus===status?'selected':''}>${status}</option>`).join('')}</select></label></div>
+        <div class="paper-switch"><button class="paper-chip ${bhelScope==='all'?'on':''}" data-bhel-scope="all">All sections <small>${allTopics.length}</small></button><button class="paper-chip ${bhelScope==='common'?'on':''}" data-bhel-scope="common">Common tests <small>${BHEL.common.length}</small></button><button class="paper-chip ${bhelScope==='discipline'?'on':''}" data-bhel-scope="discipline">CSE &amp; IT <small>${BHEL.discipline.length} topics</small></button></div>
+        <div class="result-line"><span id="bhel-result-count"></span><button id="bhel-toggle-sections" class="text-button" type="button">Expand all</button></div><div id="bhel-checklist"></div>
+      </section>
+      <details class="rules-drawer"><summary>About this checklist</summary><div class="rules-content"><p>The CSE &amp; IT checklist follows the ten topic headings in the supplied BHEL ET syllabus. Longer syllabus descriptions have been broken into study-sized checklist items; no additional branch topics have been added. The common-section checklist uses the section labels and breakdowns shown in the same syllabus.</p><p class="source-note">The 2026 pattern PDF also describes Supervisor Trainee vacancies; this tab uses the Engineer/Executive Trainee pattern relevant to the ET syllabus you supplied.</p></div></details>`;
+    const host=$('#bhel-checklist');
+    const currentOpen=new Set($$('#bhel-checklist .syllabus-section[open]').map(node=>node.dataset.section));
+    if(currentOpen.size)bhelOpenSections=currentOpen;
+    let visibleCount=0;
+    host.innerHTML=visibleSections.map((section,si)=>{
+      const groupHtml=section.groups.map(([group,items])=>{
+        const rows=items.map(topic=>({topic,id:keyFor(section,group,topic)})).filter(item=>searchMatch(`${section.title} ${group} ${item.topic}`)&&(activeStatus==='all'||statusOf(item.id)===activeStatus));
+        if(!rows.length)return '';
+        visibleCount+=rows.length;
+        const groupDone=items.filter(topic=>statusOf(keyFor(section,group,topic))==='Completed').length;
+        return `<details class="topic-group" open><summary><span>${safe(group)}</span><small>${groupDone} / ${items.length}</small></summary><div class="topic-rows">${rows.map(({topic,id})=>`<div class="topic-row ${statusOf(id)==='Completed'?'is-done':''}"><span class="topic-check ${statusOf(id)==='Completed'?'checked':''}">${statusOf(id)==='Completed'?'✓':''}</span><span class="topic-label">${safe(topic)}</span><select class="topic-status ${badge(statusOf(id))}" data-topic-id="${safe(id)}" aria-label="Status for ${safe(topic)}">${STATUSES.map(status=>`<option ${statusOf(id)===status?'selected':''}>${status}</option>`).join('')}</select></div>`).join('')}</div></details>`;
+      }).join('');
+      if(!groupHtml)return '';
+      const sectionItems=allTopics.filter(item=>item.section.id===section.id), sectionDone=sectionItems.filter(item=>statusOf(item.id)==='Completed').length, sectionPct=Math.round(sectionDone/sectionItems.length*100);
+      const stage=BHEL.common.includes(section)?'COMMON SECTION · PAPER I':'CSE & IT · DISCIPLINE';
+      return `<details class="syllabus-section" data-section="${safe(section.id)}" ${bhelOpenSections.has(section.id)||query||activeStatus!=='all'?'open':''}><summary class="section-summary"><span class="section-no">${String(sections.indexOf(section)+1).padStart(2,'0')}</span><span class="section-title-wrap"><small>${stage}</small><b>${safe(section.title)}</b><em>${safe(section.meta)}</em></span><span class="section-progress"><span>${sectionDone}/${sectionItems.length}</span><i><u style="width:${sectionPct}%"></u></i></span><span class="chevron">⌄</span></summary><div class="section-body">${groupHtml}</div></details>`;
+    }).join('');
+    $('#bhel-result-count').textContent=visibleCount?`${visibleCount} ${visibleCount===1?'item':'items'} shown`:'No items match your filters.';
+    $('#bhel-topic-search').addEventListener('input',event=>{query=event.target.value;renderBHEL();});
+    $('#bhel-status-filter').addEventListener('change',event=>{activeStatus=event.target.value;renderBHEL();});
+    $$('[data-bhel-scope]').forEach(button=>button.addEventListener('click',()=>{bhelScope=button.dataset.bhelScope;renderBHEL();}));
+    $('#bhel-toggle-sections').addEventListener('click',()=>{const nodes=$$('#bhel-checklist .syllabus-section');const open=nodes.some(node=>!node.open);nodes.forEach(node=>node.open=open);bhelOpenSections=new Set(open?nodes.map(node=>node.dataset.section):[]);$('#bhel-toggle-sections').textContent=open?'Collapse all':'Expand all';});
+    host.querySelectorAll('.topic-status').forEach(select=>select.addEventListener('change',()=>{progress[select.dataset.topicId]={status:select.value,updatedAt:Date.now()};try{localStorage.setItem(KEY,JSON.stringify(progress));}catch{};bhelOpenSections=new Set($$('#bhel-checklist .syllabus-section[open]').map(node=>node.dataset.section));renderBHEL();}));
+    host.querySelectorAll('.syllabus-section').forEach(details=>details.addEventListener('toggle',()=>{bhelOpenSections=new Set($$('#bhel-checklist .syllabus-section[open]').map(node=>node.dataset.section));}));
+    $('#bhel-reset-progress').addEventListener('click',()=>{if(!confirm('Reset all BHEL CS/IT topic statuses saved on this device?'))return;Object.keys(progress).filter(id=>id.startsWith('bhel-')).forEach(id=>delete progress[id]);try{localStorage.setItem(KEY,JSON.stringify(progress));}catch{};renderBHEL();});
+  }
   function setExam(exam){
     activeExam=exam;
-    const labels={icar:'ICAR T-3 / T-4',assistant:'RBI Assistant',gradea:'RBI Grade A'};
+    const labels={icar:'ICAR T-3 / T-4',assistant:'RBI Assistant',gradea:'RBI Grade A',bhel:'BHEL CS/IT'};
     $('#breadcrumb-title').textContent=labels[exam];
     $$('.nav-item,.exam-tab').forEach(b=>{const yes=b.dataset.exam===exam;b.classList.toggle('active',b.classList.contains('nav-item')&&yes);b.classList.toggle('selected',b.classList.contains('exam-tab')&&yes);if(b.classList.contains('exam-tab'))b.setAttribute('aria-selected',String(yes));});
-    if(exam==='icar')renderHeader();else if(exam==='assistant')renderAssistant();else renderGradeA();
+    if(exam==='icar')renderHeader();else if(exam==='assistant')renderAssistant();else if(exam==='gradea')renderGradeA();else renderBHEL();
   }
   $$('.nav-item,.exam-tab').forEach(b=>b.addEventListener('click',()=>setExam(b.dataset.exam)));
-  document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'&&activeExam==='icar'){e.preventDefault();$('#topic-search')?.focus();}});
+  document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'&&activeExam==='icar'){e.preventDefault();$('#topic-search')?.focus();}else if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'&&activeExam==='bhel'){e.preventDefault();$('#bhel-topic-search')?.focus();}});
   setExam(activeExam);
 })();
