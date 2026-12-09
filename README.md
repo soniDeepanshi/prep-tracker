@@ -40,9 +40,9 @@ RBI Grade A remains a placeholder until its applicable official notification is 
 
 ## RBI Grade A tracker
 
-The RBI Grade A tab is based on the attached RBI Services Board notification, Adv. No. RBISB/DA/03/2026-27, Appendix II. It covers the Grade A (General) post in the CSG cadre. The notice schedules the CBT for January 18, 2027 and specifies Paper I's four objective tests, Paper II's descriptive English tasks, Personal Interaction, marks, durations, negative marking and language rules.
+The RBI Grade A tab covers the Grade A (General) post in the CSG cadre. Its exam pattern and selection details follow RBI Services Board Adv. No. RBISB/DA/03/2026-27, Appendix II, including the January 18, 2027 CBT date, four objective Paper I tests, descriptive English Paper II, and Personal Interaction.
 
-The notification names test areas but does not provide chapter-by-chapter topics for Reasoning, Quantitative Aptitude, English Language or General Awareness. The checklist therefore tracks exact notice-defined tests and practical study actions without presenting invented chapter lists as official syllabus. Paper II tracks two 10-mark essays and one 10-mark précis. Personal Interaction tracks the two Group Activities (10 marks each) and the 20-mark Interview, including the notice's group discussion and case-study formats.
+The user-supplied Adda247 PDF, “RBI Grade A Syllabus & Exam Pattern,” provides chapter-level preparation topics for Quantitative Aptitude, Reasoning, English and General Awareness. These are presented as a practical coverage guide, not as official RBI chapter-wise syllabus or topic weightages. The checklist also tracks two 10-mark essays, one 10-mark précis, two Group Activities and the 20-mark Interview.
 
 
 
