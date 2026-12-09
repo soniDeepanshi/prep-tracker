@@ -7,33 +7,33 @@
   const BHEL = window.BHEL_SYLLABUS;
   const COMMON = [
     {id:'common-quant',title:'Quantitative Aptitude · shared question topics',groups:[
-      ['ICAR · RBI Assistant · RBI Grade A · BHEL',['Whole numbers and integers','Percentages']],
-      ['ICAR · RBI Assistant · RBI Grade A',['Fractions and decimals','Ratio and proportion','Averages','Profit, loss and discount','Simple interest','Compound interest','Partnership','Mixture and alligation','Time and work','Speed, time and distance','Algebraic expressions and equations','Triangles and circles','Area, perimeter and volume','Tables, bar charts and pie charts']],
-      ['RBI Assistant · RBI Grade A',['Simplification and approximation','Number series','HCF and LCM','Pipes and cisterns','Trains, boats and streams','Line graphs and caselet data interpretation','Permutation and combination','Probability','Data sufficiency']]
+      ['ICAR · RBI Assistant · RBI Grade A · BHEL',['Percentages']],
+      ['ICAR · RBI Assistant · RBI Grade A',['Whole numbers','Fractions and decimals','Ratio and proportion','Averages','Profit and loss','Discount','Simple interest','Compound interest','Partnership','Mixture and alligation','Time and work','Time and distance','Triangles','Circles','Pie charts','Bar charts']],
+      ['RBI Assistant · RBI Grade A · BHEL',['Data interpretation']],
+      ['RBI Assistant · RBI Grade A',['Integers','Simplification','Approximation','Number series','HCF and LCM','Pipes and cisterns','Trains','Boats and streams','Tables in data interpretation','Line graphs','Caselet data interpretation','Quadrilaterals','Area and perimeter','Volume and surface area','Permutation and combination','Probability','Data sufficiency']]
     ]},
     {id:'common-english',title:'English · shared question topics',groups:[
-      ['ICAR · RBI Assistant · RBI Grade A · BHEL',['Reading comprehension','Sentence structure and word order','Vocabulary in context','Correct word usage','Sentence completion','Prepositions']],
-      ['RBI Assistant · RBI Grade A · BHEL',['Synonyms and antonyms','Sentence rearrangement','Spelling and misspelt words']],
-      ['ICAR · RBI Assistant · RBI Grade A',['Subject–verb agreement','Verb forms and tense consistency','Articles and conjunctions','Error detection and correction','Sentence improvement','Paragraph arrangement']]
+      ['ICAR · RBI Assistant · RBI Grade A · BHEL',['Reading comprehension','Vocabulary and word meaning in context','Sentence completion','Correct word usage']],
+      ['RBI Assistant · RBI Grade A · BHEL',['Synonyms','Antonyms','Sentence rearrangement','Spelling and misspelt words']],
+      ['ICAR · RBI Assistant · RBI Grade A',['Subject–verb agreement','Verb forms and tenses','Articles','Prepositions','Conjunctions','Sentence error detection','Sentence correction','Sentence improvement','Paragraph rearrangement']]
     ]},
     {id:'common-reasoning',title:'Reasoning · shared question topics',groups:[
-      ['RBI Assistant · RBI Grade A · BHEL',['Analogy','Logical reasoning','Data interpretation']],
-      ['RBI Assistant · RBI Grade A',['Seating arrangements','Puzzles','Number and letter series','Coding and decoding','Direction sense','Blood relations','Order and ranking','Syllogisms','Inequalities','Statement and conclusion','Statement and assumption','Data sufficiency']],
-      ['BHEL · RBI exams',['Venn diagrams','True/false statements from a passage']]
+      ['RBI Assistant · RBI Grade A · BHEL',['Analogies','Logical reasoning']],
+      ['RBI Assistant · RBI Grade A',['Seating arrangements','Puzzles','Number series','Letter and alphanumeric series','Coding and decoding','Direction sense','Blood relations','Order and ranking','Syllogisms','Inequalities','Statement and conclusion','Statement and assumption','Data sufficiency','Data interpretation']]
     ]},
     {id:'common-awareness',title:'General awareness · shared question topics',groups:[
       ['ICAR · RBI Assistant · RBI Grade A · BHEL',['Current affairs and current trends','History','Geography','Political topics and general policy','Sports']],
-      ['ICAR · RBI Assistant · RBI Grade A',['Economic science and Indian economy','Scientific research and everyday science','Government schemes and policies']],
-      ['RBI Assistant · RBI Grade A',['Banking awareness','RBI policies and schemes','Financial awareness']]
+      ['ICAR · RBI Assistant · RBI Grade A',['Indian economy and economic developments','Scientific research and everyday science','Government schemes and policies']],
+      ['RBI Assistant · RBI Grade A',['Banking awareness','RBI functions, policies and schemes','Financial awareness']]
     ]},
     {id:'common-computing',title:'Information Technology · shared syllabus topics',groups:[
-      ['ICAR Group J · BHEL CS/IT · programming',['Arrays','Objects and classes','Encapsulation and inheritance','Control statements and iteration','Procedures and functions','Pointers']],
-      ['ICAR Group J · BHEL CS/IT · data structures',['Arrays and lists','Stacks and queues','Trees and heaps','Graphs','Sorting and searching algorithms']],
-      ['ICAR Group J · BHEL CS/IT · operating systems',['Processes and process scheduling','Inter-process communication','Deadlocks','Memory management','Virtual memory','Paging and segmentation','File systems']],
-      ['ICAR Group J · BHEL CS/IT · networking',['Network types and topologies','Data transmission','ISO-OSI reference model','TCP/IP reference model','Network security','Authentication and firewalls']],
-      ['ICAR Group J · BHEL CS/IT · databases',['Relational databases and data models','Database design','Normalization','Concurrency control','Database security and integrity','Query processing and optimization','SQL','Backup and recovery']],
-      ['ICAR Group J · BHEL CS/IT · web technologies',['HTML','CSS','JavaScript','Web security']],
-      ['ICAR Group J · BHEL CS/IT · AI',['Artificial intelligence concepts and applications','Machine learning algorithms','Neural networks and deep learning','AI ethics and challenges']]
+      ['ICAR Group J · BHEL CS/IT · programming',['Arrays','Objects and expressions','Control statements and iteration','Procedures and functions','Pointers','Classes and objects','Encapsulation','Inheritance']],
+      ['ICAR Group J · BHEL CS/IT · data structures',['Arrays and lists','Stacks','Queues','Trees','Heaps','Graphs','Sorting algorithms','Searching algorithms']],
+      ['ICAR Group J · BHEL CS/IT · operating systems',['Processes and threads','Deadlocks','Memory management','Virtual memory','Paging','Segmentation','File systems']],
+      ['ICAR Group J · BHEL CS/IT · networking and security',['Data transmission','Cryptography','Authentication','Network security']],
+      ['ICAR Group J · BHEL CS/IT · databases',['Data models','Relational databases','Database design','Normalization','Concurrency control','Database security and integrity','Query processing','Query optimization','SQL','Backup and recovery']],
+      ['ICAR Group J · BHEL CS/IT · software engineering',['Software development life cycle','Software requirements','Software project management','Software testing','Software quality']],
+      ['ICAR Group J · BHEL CS/IT · AI and machine learning',['Decision tree learning','Support vector machines','Artificial neural networks']]
     ]}
   ];
   const $ = (s, root=document) => root.querySelector(s);
