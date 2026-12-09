@@ -1,6 +1,6 @@
 # Prep Tracker
 
-A responsive, topic-by-topic checklist for ICAR T-3/T-4, with separate RBI Assistant and RBI Grade A tabs reserved for confirmed notification details. Built with plain HTML, CSS and JavaScript; no installation or build tools are required.
+A responsive, topic-by-topic checklist for ICAR T-3/T-4, RBI Assistant, RBI Grade A and BHEL CSE & IT. Built with plain HTML, CSS and JavaScript; no installation or build tools are required.
 
 ## Open locally
 
@@ -44,3 +44,10 @@ The RBI Grade A tab is based on the attached RBI Services Board notification, Ad
 
 The notification names test areas but does not provide chapter-by-chapter topics for Reasoning, Quantitative Aptitude, English Language or General Awareness. The checklist therefore tracks exact notice-defined tests and practical study actions without presenting invented chapter lists as official syllabus. Paper II tracks two 10-mark essays and one 10-mark précis. Personal Interaction tracks the two Group Activities (10 marks each) and the 20-mark Interview, including the notice's group discussion and case-study formats.
 
+
+
+## BHEL CSE & IT tracker
+
+The BHEL tab follows the user-supplied Engineer/Executive Trainee Exam Syllabus and BHEL Exam Pattern 2026 PDFs. It tracks the three common sections (Reasoning, General Knowledge and General English) and the ten CSE & IT discipline topics, with the syllabus text split into checkable items.
+
+For Engineer/Executive Trainees, the pattern lists 120 discipline, 50 Reasoning, 20 General Knowledge and 50 General English questions: 240 total, 240 marks, 150 minutes. Correct answers earn 1 mark; wrong answers lose 0.25 mark. Questions are bilingual except General English, which is in English only. Source files: `ET Exam Syllabus.pdf` and `BHEL Exam Pattern_2026.pdf` supplied by the user.
