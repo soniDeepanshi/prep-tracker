@@ -5,6 +5,29 @@
   const RBI = window.RBI_ASSISTANT;
   const GRADEA = window.RBI_GRADE_A;
   const BHEL = window.BHEL_SYLLABUS;
+  const COMMON = [
+    {id:'common-quant',title:'Quantitative aptitude',coverage:'ICAR · RBI Assistant · RBI Grade A · BHEL',groups:[
+      ['Core arithmetic · all four exams',['Number sense: whole numbers, integers, fractions and decimals','Simplification and basic calculations','Percentages','Ratio and proportion','Averages','Profit, loss and discount','Simple and compound interest','Time and work','Speed, time and distance']],
+      ['Data and school mathematics · shared by ICAR and banking exams',['Tables, bar charts and pie charts','Line graphs and mixed data interpretation','Number series and approximation','Algebraic expressions and equations','Geometry: angles, triangles and circles','Mensuration: area, perimeter and volume','Probability and counting basics']]
+    ]},
+    {id:'common-english',title:'English language',coverage:'ICAR · RBI Assistant · RBI Grade A · BHEL',groups:[
+      ['Reading and vocabulary',['Reading comprehension: main idea, details and inference','Vocabulary in context','Synonyms and antonyms','Word usage, spelling and commonly confused words']],
+      ['Grammar and sentence skills',['Subject–verb agreement and verb tenses','Articles, prepositions and conjunctions','Sentence correction and error detection','Sentence completion and fillers','Sentence rearrangement and paragraph order','Clear sentence construction and proofreading']],
+      ['Writing · RBI Grade A descriptive paper',['Short essay writing','Precis writing','Type and edit a timed response']]
+    ]},
+    {id:'common-reasoning',title:'Reasoning and logical thinking',coverage:'RBI Assistant · RBI Grade A · BHEL',groups:[
+      ['Patterns and relations',['Number and alphanumeric series','Analogy and classification','Coding and decoding','Direction sense','Blood relations','Order and ranking']],
+      ['Logic and arrangements',['Seating arrangements and puzzles','Syllogisms and inequalities','Statement, assumption and conclusion','Data interpretation and data sufficiency','Venn diagrams and logical reasoning']]
+    ]},
+    {id:'common-awareness',title:'General awareness',coverage:'ICAR · RBI Assistant · RBI Grade A · BHEL',groups:[
+      ['Current affairs and India',['National and international current affairs','History and culture','Geography of India and neighbouring countries','Government policy, schemes and public initiatives','Sports, awards, appointments, books and important days']],
+      ['Economy, science and agriculture',['Indian economy and economic developments','Banking, RBI and financial awareness · RBI exams','Everyday science, scientific research and technology','Agriculture and rural development · ICAR and RBI Grade A','Environment, climate and sustainability']]
+    ]},
+    {id:'common-computing',title:'Computing foundations',coverage:'ICAR Group J · BHEL CS/IT',groups:[
+      ['Core IT concepts',['Programming fundamentals and object-oriented concepts','Data structures and algorithms','Operating systems and memory management','Computer networks and internet protocols','Database concepts, SQL and database design','Web technologies and basic security']],
+      ['Emerging technology',['Artificial intelligence and machine learning fundamentals','Cybersecurity and safe computing']]
+    ]}
+  ];
   const $ = (s, root=document) => root.querySelector(s);
   const $$ = (s, root=document) => [...root.querySelectorAll(s)];
   let activeExam = 'icar';
@@ -56,6 +79,20 @@
       <details class="rules-drawer"><summary>Exam rules &amp; source notes</summary><div class="rules-content"><p><b>Paper I:</b> 25 questions each in General Knowledge, General English, Quantitative Aptitude and General Agriculture. Objective multiple-choice; 60 minutes; qualifying. Questions are in English and Hindi except General English. Penalty: 0.25 mark per wrong answer.</p><p><b>Paper II:</b> 100 objective questions, 300 marks, 2 hours, 3 marks each; 1 mark penalty per wrong answer. Domain-specific to the chosen functional group. Selection is based on Mains performance; there is no interview. ASRB sets the Paper I shortlisting ratio. Candidates may apply for one or both posts if eligible, but may select only one functional group/sub-group.</p><p class="source-note">Source: user-supplied ICAR/ASRB notification, Annexure I pages 2–3, Annexure II pages 4–5 and Group J pages 33–35. The printed Mains penalty parenthetical is “0.33‰”; the operative penalty is stated as 1 mark.</p></div></details>`;
     bindControls();
     renderChecklist();
+  }
+
+  function renderCommon(){
+    const all=COMMON.flatMap(section=>section.groups.flatMap(([group,items])=>items.map(topic=>({section,group,topic,id:keyFor(section,group,topic)}))));
+    const done=all.filter(item=>statusOf(item.id)==='Completed').length;
+    const active=all.filter(item=>['Learning','Practising','Revision required'].includes(statusOf(item.id))).length;
+    const revision=all.filter(item=>statusOf(item.id)==='Revision required').length;
+    $('#page-content').innerHTML=`<section class="dashboard"><article class="progress-overview"><div class="progress-top"><div><div class="mini-label">SHARED PREPARATION</div><h2>${done} <span>/ ${all.length}</span></h2><p>common topics completed</p></div><div class="progress-number">${Math.round(done/all.length*100)}<small>%</small></div></div><div class="progress-track"><i style="width:${Math.round(done/all.length*100)}%"></i></div><div class="progress-foot"><span>Progress is saved on this device.</span><span>${active} in progress</span></div></article><article class="metric"><span>NOT STARTED</span><b>${all.length-done-active}</b><small>topics to begin</small></article><article class="metric"><span>REVISION QUEUE</span><b>${revision}</b><small>topics to revisit</small></article></section><section class="tracker-section"><div class="tracker-heading"><div><div class="mini-label">COMMON TOPICS</div><h2>Study the overlap once.</h2><p>Topics that recur across two or more target exams are gathered here. The exam labels on each section show where that overlap applies; unique topics remain in their exam tabs.</p></div><div class="status-legend"><span><i class="dot learning"></i>In progress</span><span><i class="dot completed"></i>Done</span></div></div><div class="controls"><label class="search-box"><span>⌕</span><input id="common-topic-search" type="search" placeholder="Find a common topic…" value="${safe(query)}" aria-label="Search common topics"><kbd>⌘ K</kbd></label><label class="filter-control"><span>Status</span><select id="common-status-filter"><option value="all">All statuses</option>${STATUSES.map(s=>`<option value="${s}" ${activeStatus===s?'selected':''}>${s}</option>`).join('')}</select></label></div><div class="result-line"><span id="common-result-count"></span><button id="common-toggle-sections" class="text-button" type="button">Expand all</button></div><div id="common-checklist"></div></section><details class="rules-drawer"><summary>How to use Common Topics</summary><div class="rules-content"><p>Use this tab to study overlapping foundations once, then continue with exam-specific depth in each exam tab. A topic appears here when the subject is tested by at least two target exams; the section coverage labels identify which exams share it. Computing foundations apply to ICAR Group J and BHEL CS/IT, while reasoning is concentrated in RBI exams and BHEL.</p></div></details>`;
+    const host=$('#common-checklist');let visible=0;
+    host.innerHTML=COMMON.map(section=>{const groups=section.groups.map(([group,items])=>{const rows=items.map(topic=>({topic,id:keyFor(section,group,topic)})).filter(x=>searchMatch(`${section.title} ${group} ${x.topic}`)&&(activeStatus==='all'||statusOf(x.id)===activeStatus));if(!rows.length)return '';visible+=rows.length;const count=items.filter(topic=>statusOf(keyFor(section,group,topic))==='Completed').length;return `<details class="topic-group" open><summary><span>${safe(group)}</span><small>${count} / ${items.length}</small></summary><div class="topic-rows">${rows.map(({topic,id})=>`<div class="topic-row ${statusOf(id)==='Completed'?'is-done':''}"><span class="topic-check ${statusOf(id)==='Completed'?'checked':''}">${statusOf(id)==='Completed'?'✓':''}</span><span class="topic-label">${safe(topic)}</span><select class="topic-status ${badge(statusOf(id))}" data-topic-id="${safe(id)}" aria-label="Status for ${safe(topic)}">${STATUSES.map(s=>`<option ${statusOf(id)===s?'selected':''}>${s}</option>`).join('')}</select></div>`).join('')}</div></details>`;}).join('');if(!groups)return '';const sectionDone=all.filter(x=>x.section.id===section.id&&statusOf(x.id)==='Completed').length;return `<details class="syllabus-section" open><summary class="section-summary"><span class="section-no">◎</span><span class="section-title-wrap"><small>${safe(section.coverage)}</small><b>${safe(section.title)}</b></span><span class="section-progress"><span>${sectionDone}/${all.filter(x=>x.section.id===section.id).length}</span></span><span class="chevron">⌄</span></summary><div class="section-body">${groups}</div></details>`;}).join('');
+    $('#common-result-count').textContent=visible?`${visible} topics shown`:'No topics match your filters.';
+    $('#common-topic-search').addEventListener('input',e=>{query=e.target.value;renderCommon();});$('#common-status-filter').addEventListener('change',e=>{activeStatus=e.target.value;renderCommon();});
+    $('#common-toggle-sections').addEventListener('click',()=>{const nodes=$$('#common-checklist .syllabus-section');const open=nodes.some(node=>!node.open);nodes.forEach(node=>node.open=open);$('#common-toggle-sections').textContent=open?'Collapse all':'Expand all';});
+    host.querySelectorAll('.topic-status').forEach(select=>select.addEventListener('change',()=>{progress[select.dataset.topicId]={status:select.value,updatedAt:Date.now()};try{localStorage.setItem(KEY,JSON.stringify(progress));}catch{}renderCommon();}));
   }
 
   function renderChecklist() {
@@ -266,10 +303,10 @@
   }
   function setExam(exam){
     activeExam=exam;
-    const labels={icar:'ICAR T-3 / T-4',assistant:'RBI Assistant',gradea:'RBI Grade A',bhel:'BHEL CS/IT'};
+    const labels={icar:'ICAR T-3 / T-4',assistant:'RBI Assistant',gradea:'RBI Grade A',bhel:'BHEL CS/IT',common:'Common Topics'};
     $('#breadcrumb-title').textContent=labels[exam];
     $$('.nav-item,.exam-tab').forEach(b=>{const yes=b.dataset.exam===exam;b.classList.toggle('active',b.classList.contains('nav-item')&&yes);b.classList.toggle('selected',b.classList.contains('exam-tab')&&yes);if(b.classList.contains('exam-tab'))b.setAttribute('aria-selected',String(yes));});
-    if(exam==='icar')renderHeader();else if(exam==='assistant')renderAssistant();else if(exam==='gradea')renderGradeA();else renderBHEL();
+    if(exam==='icar')renderHeader();else if(exam==='assistant')renderAssistant();else if(exam==='gradea')renderGradeA();else if(exam==='bhel')renderBHEL();else renderCommon();
   }
   $$('.nav-item,.exam-tab').forEach(b=>b.addEventListener('click',()=>setExam(b.dataset.exam)));
   document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'&&activeExam==='icar'){e.preventDefault();$('#topic-search')?.focus();}else if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'&&activeExam==='bhel'){e.preventDefault();$('#bhel-topic-search')?.focus();}});
