@@ -193,3 +193,57 @@ window.RBI_GRADE_A = {
     ['Paper II · English Language (descriptive)',3,30,45]
   ]
 };
+/* Source: user-supplied BHEL ET Exam Syllabus and BHEL Exam Pattern_2026 PDFs. */
+window.BHEL_SYLLABUS = {
+  common: [
+    { id:'bhel-reasoning', title:'Test of Reasoning', meta:'COMMON SECTION · 50 QUESTIONS', groups:[
+      ['Reasoning topics (question counts as listed)', ['Venn Diagrams · 10 questions','Similar Pairs / Analogies · 10 questions','Data Interpretation · 10 questions','Passage: True/False statements / analogies · 5 questions','Logical Reasoning · 5 questions','Basic Maths / Aptitude · 5 questions','Integers / Percentages / Prime Numbers etc. · 5 questions']]
+    ]},
+    { id:'bhel-gk', title:'General Knowledge', meta:'COMMON SECTION · 20 QUESTIONS', groups:[
+      ['Syllabus wording', ['Current trends','History','Geography','Political topics','Sports']]
+    ]},
+    { id:'bhel-english', title:'General English', meta:'COMMON SECTION · 50 QUESTIONS', groups:[
+      ['English topics (question counts as listed)', ['Closest meaning words / synonyms / antonyms · 10 questions','Reading comprehension / small passages · 10 questions','Sentence rearrangement · 10 questions','Sentence completion / preposition use · 10 questions','Misspelling / wrong usage of a word · 10 questions']]
+    ]}
+  ],
+  discipline: [
+    { id:'bhel-cse-programming', title:'Introduction to Computer Programming', meta:'CSE & IT · DISCIPLINE', groups:[
+      ['Programming foundations', ['Machine representation','Primitive types','Arrays and records','Objects and expressions','Control statements and iteration','Procedures and functions','Basic input/output','Recursion and pointers','Data and control abstractions','Higher-order functions','State and assignment','Classes and objects','Encapsulation and inheritance','Inductive reasoning of functional programs','Loop invariants','Abstraction and its impact on efficiency']],
+      ['Programming languages & paradigms', ['Programming abstractions for control and data','Classification of programming languages','Types and values','Primitive, composite and recursive types','Subtyping and presumption rules','Forms of polymorphism','Static vs. dynamic typing','Type-safety and type checking','Lambda calculus','Foundations of imperative, object-oriented, applicative and declarative programming languages','Programming environments and virtual machines']]
+    ]},
+    { id:'bhel-cse-dsa', title:'Data Structures and Algorithms', meta:'CSE & IT · DISCIPLINE', groups:[
+      ['Data structures', ['Arrays and lists','Stacks and queues','Trees and heaps','Hash tables','Balanced trees','Tries','Graphs']],
+      ['Algorithms & complexity', ['Sorting and searching','Order statistics','Depth-first and breadth-first search','Shortest paths and minimum spanning tree','Dynamic programming','Amortization','Randomization','Problem classes P, NP and PSPACE','Reducibility','NP-hard and NP-complete problems']]
+    ]},
+    { id:'bhel-cse-architecture', title:'Computer Architecture', meta:'CSE & IT · DISCIPLINE', groups:[
+      ['Processor & organization', ['Assembly-level organization','Instruction formats','Addressing mechanisms','8085 and/or x86 architecture and programming','Microprogramming','Arithmetic and Logic Unit']],
+      ['Memory & I/O', ['Memory hierarchy','Main memories and cache','Virtual memory','Pipeline processing','Interfacing and communication: I/O, interrupts and buses','Multiprocessor and alternative architectures','Contemporary architectures']]
+    ]},
+    { id:'bhel-cse-os', title:'Operating Systems', meta:'CSE & IT · DISCIPLINE', groups:[
+      ['OS concepts', ['Multiprogramming','Time sharing','Real-time operating systems','Distributed operating systems','Concurrency and parallelism','Processes and threads','Process synchronization','Process deadlocks','Memory management','Memory fragmentation','Virtual memory using paging','Segmentation','File systems']]
+    ]},
+    { id:'bhel-cse-database', title:'Database and Information Systems', meta:'CSE & IT · DISCIPLINE', groups:[
+      ['Models & query languages', ['Data models','ER model and ER diagrams','UML class diagrams','Relational model','Relational algebra and calculus','SQL','XML and XQuery','Data warehousing and data mining','Information retrieval']],
+      ['Design, storage & transactions', ['Integrity and security','Database design and normalization','Storage structures','Indexing and hashing techniques','Query processing and optimization','Transactions and concurrency control','Recovery','Architecture of a typical DBMS','Advanced storage devices including RAID','Advanced index structures','Buffer management','Implementation of basic and extended relational algebra operations']]
+    ]},
+    { id:'bhel-cse-ai', title:'Artificial Intelligence & Machine Learning', meta:'CSE & IT · DISCIPLINE', groups:[
+      ['AI & problem solving', ['Problem representation paradigms and state space','Satisfiability vs. optimality','Pattern classification problems','Search: problem size, complexity, approximation and search','Depth-first, breadth-first and best-first search','Knowledge-based problem solving','Artificial neural networks','First-order and non-monotonic logic','Rule-based, frame-based and semantic-network approaches','Learning theory and learning approaches','Uncertainty: Bayesian theory, belief functions, certainty factors and fuzzy sets','AI languages, systems and special-purpose architectures']],
+      ['Learning methods & applications', ['Supervised and unsupervised learning','Learning from analogy','Explanation-based learning','Structure learning','Reinforcement learning','Decision tree learning','Decision list learning','Identification in the limit','Oracle-based learning','Probably Approximately Correct (PAC) model','Boosting','Bayesian learning','Entropy Markov Models (MEMM) and discriminative models','Optimization-based methods: neural nets, support vector machines and genetic algorithms','Applications: text learning, speech processing, data mining and bioinformatics']]
+    ]},
+    { id:'bhel-cse-networks', title:'Computer Networks', meta:'CSE & IT · DISCIPLINE', groups:[
+      ['Protocols & performance', ['Networking protocols at all layers','Transmission media','Data-link protocols','Media access control','Routing and congestion control','Admission control','Traffic shaping and policing','Internet Protocol (IP)','Transport layer protocols (TCP)','Performance analysis of networks']]
+    ]},
+    { id:'bhel-cse-software', title:'Software Engineering', meta:'CSE & IT · DISCIPLINE', groups:[
+      ['Development lifecycle & management', ['Software development orientation, practices, processes and architecture','Software development life cycle','Software project management','Estimation techniques','Quality management systems','Configuration management','Software requirements phase','Process modelling and data modelling','Time-frame modelling']],
+      ['Design, construction & quality', ['Software design phase','User interface design','Computer-aided software engineering','Software construction phase','Quality control: reviews and testing']]
+    ]},
+    { id:'bhel-cse-security', title:'Cryptography and Network Security', meta:'CSE & IT · DISCIPLINE', groups:[
+      ['Security foundations & symmetric cryptography', ['Threats, vulnerabilities and attacks','Authentication, confidentiality, integrity and non-repudiation in data communication','Stream ciphers (e.g. RC4)','Block ciphers (DES, AES)','Modes of operation']],
+      ['Public-key cryptography & integrity', ['RSA and elliptic-curve cryptosystems over prime and binary fields','Linear and differential cryptanalysis','Side-channel attacks','Discrete logarithm problem','Diffie–Hellman key exchange','Factorization and discrete-log attacks (e.g. Pollard-rho)','Properties, applications and attacks on cryptographic hashes','Message Authentication Code (MAC)','Digital signatures','Key management','Digital certificates and Public Key Infrastructure (PKI)']]
+    ]},
+    { id:'bhel-cse-graphics', title:'Computer Graphics', meta:'CSE & IT · DISCIPLINE', groups:[
+      ['Viewing, rasterization & modelling', ['Plane projections','Vanishing points','Specification of a 3D view','Image and object precision','Z-buffer algorithms','Area-based algorithms','Scan conversion, filling and clipping','Modelling and formulation of optimization problems','Linear costs and convex domains']]
+    ]}
+  ],
+  pattern: [['Subject / Discipline',120,120,150],['Test of Reasoning',50,50,150],['General Knowledge',20,20,150],['General English',50,50,150]]
+};
